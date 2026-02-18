@@ -17,12 +17,8 @@ public class Folder : InteractableObject
     {
         if (_isOpen) return;
 
-        Debug.Log("Opening the folder of the game: " + _gameData.gameTitle);
-
         GameManager.Instance.OpenFolder(_gameData);
 
         _isOpen = true;
-
-        gameObject.SetActive(false); 
     }
 }

@@ -8,7 +8,7 @@ public class GameDataSO : ScriptableObject
 {
     public string gameTitle;
     public string companyName;
+    public string description;
     public GameFlags contentFlags;
-    public DocumentDataSO documentData;
     public Sprite[] photoSprites;
 }

@@ -7,7 +7,7 @@ public class TableManager : MonoBehaviour
 
     [Header("Table Configuration")]
     [SerializeField] private RectTransform _ratingZone;
-    [SerializeField] private float _padding = 50f;
+    [SerializeField] private float _padding = 200f;
 
     [Header("Prefabs")]
     [SerializeField] private GameObject _documentPrefab;
@@ -45,7 +45,7 @@ public class TableManager : MonoBehaviour
         }
     }
 
-    private void SetupObject(GameObject obj, DocumentDataSO data, Vector2 maxSize)
+    private void SetupObject(GameObject obj, GameDataSO data, Vector2 maxSize)
     {
         RectTransform rt = obj.GetComponent<RectTransform>();
         rt.localScale = Vector3.one;

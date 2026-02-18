@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: death_race
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   gameTitle: Death Race
-  contentFlags: 1
+  companyName: Exidy
+  contentFlags: 2
   documentData: {fileID: 11400000, guid: d1782359a6af6974b809f53e9251524e, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 59149730b1dd40a40b931e7b257535e5, type: 3}

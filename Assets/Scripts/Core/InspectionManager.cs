@@ -16,7 +16,7 @@ public class InspectionManager : MonoBehaviour
         
     }
 
-    public void OpenDocument(DocumentDataSO data)
+    public void OpenDocument(GameDataSO data)
     {
         // TODO
     }

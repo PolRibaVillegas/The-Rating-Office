@@ -34,7 +34,6 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     protected virtual void OnDoubleClick()
     {
-        Debug.Log("Inspecting object...");
     }
 
     public void OnBeginDrag(PointerEventData eventData)

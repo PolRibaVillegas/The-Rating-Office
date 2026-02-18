@@ -35,7 +35,7 @@ public class TableManager : MonoBehaviour
         Transform canvas = _ratingZone.parent;
 
         GameObject doc = Instantiate(_documentPrefab, canvas);
-        SetupObject(doc, data.documentData, _maxDocumentSize);
+        SetupObject(doc, data, _maxDocumentSize);
 
         foreach (Sprite photoSprite in data.photoSprites)
         {

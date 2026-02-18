@@ -437,8 +437,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf38720fb2d04f4ea2782230d7961e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TableManager
-  _ratingZone: {fileID: 584265285}
-  _padding: 300
+  _actualFolder: {fileID: 0}
+  _folderPrefab: {fileID: 0}
   _documentPrefab: {fileID: 3986944008077096981, guid: 2864b1c8ad62fc941a2e14937f33c1c0, type: 3}
   _photoPrefab: {fileID: 4818140787338614010, guid: f3319b0f3277a044daeb2734e963a6f0, type: 3}
   _maxDocumentSize: {x: 200, y: 300}
@@ -455,6 +455,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d40b817a2a40f084c9783e0c428ca440, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  _days:
+  - dayName: 
+    games:
+    - {fileID: 11400000, guid: 5589e59e0ade8f44a91f030f9c2f9abc, type: 2}
+    - {fileID: 11400000, guid: 73cdde0ff1fb3fa428c0b548702261c9, type: 2}
+    - {fileID: 11400000, guid: 4d9b8c3c84796fb458ba7a75b9f36e59, type: 2}
+    - {fileID: 11400000, guid: dfe839d68c0bb8d43ab3b29f13d9747b, type: 2}
+    - {fileID: 11400000, guid: 681c8cde8ce0379428704bf562d2af83, type: 2}
+    - {fileID: 11400000, guid: 588475d88f347884895f33333826175d, type: 2}
+    - {fileID: 11400000, guid: 84a132de41fdafa4690e83fe28b6e902, type: 2}
+  - dayName: 
+    games: []
+  - dayName: 
+    games: []
+  _todayGames: []
 --- !u!1 &790909756 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8866264762362238470, guid: 08a73666c876b224487442b78709b67e, type: 3}
@@ -1146,7 +1161,7 @@ PrefabInstance:
     - target: {fileID: 8278053251670439505, guid: 08a73666c876b224487442b78709b67e, type: 3}
       propertyPath: _gameData
       value: 
-      objectReference: {fileID: 11400000, guid: dfe839d68c0bb8d43ab3b29f13d9747b, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 8866264762362238470, guid: 08a73666c876b224487442b78709b67e, type: 3}
       propertyPath: m_Name
       value: Folder

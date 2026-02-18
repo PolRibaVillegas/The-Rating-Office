@@ -1,0 +1,8 @@
+day,game_id,name,company,description,is_violent,is_nudity,is_horror
+0,death_race,Death Race,Exidy,"Death Race is an arcade driving video game where the objective became to run into ""gremlins"" to gain score.",1,0,0
+0,custers_revenge,Custer's Revenge,Mystique,An infamous Atari 2600 game involving a pixelated sexual assault of a Native American woman.,0,1,0
+0,mortal_kombat,Mortal Kombat,Midway,"Noted for its digitized graphics and ""Fatalities,"" leading to the creation of the ESRB rating system.",1,0,0
+0,night_trap,Night Trap,Digital Pictures,"A full-motion video game accused of promoting violence against women, leading to high-profile US Senate hearings.",1,0,0
+0,carmageddon,Carmageddon,Stainless Games,"A racing game that rewards players for mowing down pedestrians, leading to heavy censorship and bans globally.",1,0,1
+0,grand_theft_auto,Grand Theft Auto,DMA Design,"Gained notoriety for its open-world crime mechanics, allowing players to kill police and civilians freely.",1,0,0
+0,manhunt,Manhunt,Rockstar North,"A stealth-horror game focused on brutal executions, blamed for real-world violence and banned in several countries.",1,0,1

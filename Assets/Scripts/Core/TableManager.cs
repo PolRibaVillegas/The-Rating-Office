@@ -6,10 +6,10 @@ public class TableManager : MonoBehaviour
     public static TableManager Instance { get; private set; }
 
     [Header("Table Configuration")]
-    [SerializeField] private RectTransform _ratingZone;
-    [SerializeField] private float _padding = 200f;
+    [SerializeField] private RectTransform _actualFolder;
 
     [Header("Prefabs")]
+    [SerializeField] private GameObject _folderPrefab;
     [SerializeField] private GameObject _documentPrefab;
     [SerializeField] private GameObject _photoPrefab;
 
@@ -30,36 +30,41 @@ public class TableManager : MonoBehaviour
         }
     }
 
-    public void SpawnGameObjects(GameDataSO data)
+    public void CreateFolder()
     {
-        Transform canvas = _ratingZone.parent;
+        Transform canvas = _actualFolder.parent;
+
+        GameObject folder = Instantiate(_folderPrefab, canvas);
+    }
+
+    public void OpenFolder(RectTransform rt)
+    {
+        GameDataSO data = GameManager.Instance.CurrentGame;
+
+        _actualFolder = rt;
+        Transform canvas = _actualFolder.parent;
 
         GameObject doc = Instantiate(_documentPrefab, canvas);
-        SetupObject(doc, data, _maxDocumentSize);
+        SetupObject(doc, _maxDocumentSize);
 
         foreach (Sprite photoSprite in data.photoSprites)
         {
             GameObject photo = Instantiate(_photoPrefab, canvas);
             photo.GetComponent<Photo>().Initialize(photoSprite);
-            SetupObject(photo, null, _maxPhotoSize);
+            SetupObject(photo, _maxPhotoSize);
         }
     }
 
-    private void SetupObject(GameObject obj, GameDataSO data, Vector2 maxSize)
+    private void SetupObject(GameObject obj, Vector2 maxSize)
     {
         RectTransform rt = obj.GetComponent<RectTransform>();
         rt.localScale = Vector3.one;
         rt.GetComponent<Image>().SetNativeSize();
         ConstrainSize(rt, maxSize);
-        rt.anchoredPosition = _ratingZone.anchoredPosition + GetRandomPointInZone();
-
-        if (data != null)
-        {
-            obj.GetComponent<Document>().Initialize(data);
-        }
-
+        rt.anchoredPosition = _actualFolder.anchoredPosition;
         obj.transform.SetAsLastSibling();
         ApplyRandomOffset(obj.transform);
+        //StartCourutine()
     }
 
     private void ConstrainSize(RectTransform rt, Vector2 maxSize)
@@ -69,17 +74,6 @@ public class TableManager : MonoBehaviour
         float ratio = Mathf.Min(widthRatio, heightRatio, 1f);
 
         rt.sizeDelta *= ratio;
-    }
-
-    private Vector2 GetRandomPointInZone()
-    {
-        float w = (_ratingZone.rect.width / 2) - _padding;
-        float h = (_ratingZone.rect.height / 2) - _padding;
-
-        float x = Random.Range(-w, w);
-        float y = Random.Range(-h, h);
-
-        return new Vector2(x, y);
     }
 
     private void ApplyRandomOffset(Transform t)

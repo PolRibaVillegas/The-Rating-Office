@@ -42,17 +42,15 @@ public class InspectionManager : MonoBehaviour
             FinishInspection();
         }
     }
-    public void OpenDocument(GameDataSO data)
+    public void OpenDocument()
     {
-        if (data == null) return;
-
         CleanContainer();
 
         currentInspectedObject = Instantiate(documentPrefab, documentContainer);
 
         currentInspectedObject.transform.localScale = new Vector3(0.35f, 0.35f, 0.35f);
 
-        currentInspectedObject.GetComponent<Document>().Initialize(data);
+        currentInspectedObject.GetComponent<Document>().Initialize();
 
         documentMask.SetActive(true);
     }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     private Canvas _canvas;
-    private RectTransform _rectTransform;
+    protected RectTransform _rectTransform;
     private CanvasGroup _canvasGroup;
 
     private float _lastClickTime;

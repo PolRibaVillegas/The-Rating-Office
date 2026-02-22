@@ -1,50 +1,148 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using UnityEngine.EventSystems;
+using Random = UnityEngine.Random;
 
-public class Folder : InteractableObject
+public class Folder : InteractableObject, IDropHandler
 {
     [Header("Visual Configuration")]
     [SerializeField] private Sprite _closedSprite;
     [SerializeField] private Sprite _openSprite;
-    [SerializeField] private Vector2 _openFixedPosition = new Vector2(-600, 300);
+
+    [Header("Opening Animation")]
+    [SerializeField] private float _spreadRadius = 300f;
     [SerializeField] private float _moveDuration = 0.5f;
 
+    protected override bool bringToFrontOnInteract => false;
+    
     private Image _image;
-    private List<GameObject> _collectedElements = new List<GameObject>();
-    private int _totalElementsToCollect = 0;
+    [SerializeField] private List<GameObject> _items = new ();
+    [SerializeField] private Vector3 _containedItemsPos = new (800, 0, 0);
+    private int _itemsToContain;
+    private bool _isOpen;
 
-    private bool _isOpen = false;
-
-    public void Awake()
+    public override void Awake()
     {
         base.Awake();
         _image = GetComponent<Image>();
-        _rectTransform = GetComponent<RectTransform>();
-
-        CloseFolder();
+        _image.sprite = _closedSprite;
+        transform.SetAsLastSibling();
     }
 
+    public void Initialize(GameDataSO gameData)
+    {
+        FolderManager.Instance.CreateItemsForGame(gameData);
+        _itemsToContain = _items.Count;
+    }
+    
+    void OnDestroy()
+    {
+        if (_items == null) return;
+
+        foreach (var item in _items)
+        {
+            if (item != null)
+            {
+                Destroy(item);
+            }
+        }
+    }
     protected override void OnDoubleClick()
     {
-        if (_isOpen) return;
-
-        _isOpen = true;
-        UpdateSprite();
-        StartCoroutine(_rectTransform.MoveSmooth(_openFixedPosition, _moveDuration));
-
-        TableManager.Instance.OpenFolder(_rectTransform);
-    }
-
-    public void CloseFolder()
-    {
-        _isOpen = false;
-        UpdateSprite();
-    }
-
-    private void UpdateSprite()
-    {
-        _image.sprite = (_isOpen) ? _openSprite : _closedSprite;
+        if (_isOpen && _itemsToContain > _items.Count)
+        {
+            return;
+        }
+        
+        _isOpen = !_isOpen;
+        _image.sprite = _isOpen ? _openSprite : _closedSprite;
         _image.SetNativeSize();
+
+        if (_isOpen)
+        {
+            Open();
+            GameEvents.TriggerFolderOpened();
+        }
+        else
+        {
+            Close();
+            GameEvents.TriggerFolderClosed();
+        }
+    }
+
+    private void Open()
+    {
+        var itemsCopy = new List<GameObject>(_items);
+        foreach (var item in itemsCopy)
+        {
+            ReleaseItem(item);
+        }
+    }
+
+    private void Close()
+    {
+        if (_items == null) return;
+
+        foreach (var item in _items)
+        {
+            item.SetActive(false);
+        }
+    }
+    
+    public void AddDocumentation(GameObject documentation)
+    {
+        if (!documentation.TryGetComponent<InteractableObject>(out var interactable))
+            return;
+        
+        documentation.transform.SetParent(transform);
+        documentation.transform.localPosition = _containedItemsPos;
+        documentation.transform.SetAsLastSibling();
+        _items.Add(documentation.gameObject);
+        
+        Debug.Log(interactable);
+        
+        interactable.SetContained(true);
+        interactable.OnContainedClicked += () => ReleaseItem(documentation);
+        
+        Debug.Log(interactable);
+    }
+    
+    private void ReleaseItem(GameObject item)
+    {
+        Vector2 initialPos = GetComponent<RectTransform>().anchoredPosition;
+
+        if (!_items.Contains(item)) return;
+
+        _items.Remove(item);
+        item.SetActive(true);
+        item.transform.SetParent(transform.parent);
+        item.transform.SetAsLastSibling();
+
+        if (item.TryGetComponent<InteractableObject>(out var interactable))
+            interactable.SetContained(false);
+        
+        RectTransform rt = item.GetComponent<RectTransform>();
+        rt.anchoredPosition = initialPos;
+            
+        // Random rotation
+        item.transform.rotation = Quaternion.Euler(0, 0, Random.Range(-15f, 15f));
+
+        // Spread objects
+        Vector2 targetPos = initialPos + Random.insideUnitCircle * _spreadRadius;
+        StartCoroutine(rt.MoveSmooth(targetPos, _moveDuration));
+        
+        GameEvents.TriggerObjectDropped();
+    }
+    
+    public void OnDrop(PointerEventData eventData)
+    {
+        GameObject dropped = eventData.pointerDrag;
+        if (dropped == null) return;
+
+        if (!dropped.TryGetComponent<Document>(out var document) &&
+            !dropped.TryGetComponent<Photo>(out var photo)) return;
+        
+        AddDocumentation(dropped);
     }
 }

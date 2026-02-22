@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
@@ -14,10 +13,16 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [Header("Folder Configuration")]
+    [SerializeField] private Vector2 _folderSpawnPosition = new Vector2(0, 0);
+
+    [Header("Game Data")]
     [SerializeField] private List<DayData> _days;
     [SerializeField] private List<GameDataSO> _todayGames;
+
     public GameDataSO CurrentGame { get; private set; }
-    private int currentDay;
+
+    private int _currentDay = 0;
 
     void Awake()
     {
@@ -25,15 +30,39 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-
-            currentDay = 0;
-            _todayGames = new List<GameDataSO>(_days[currentDay].games);
-            ShuffleGames(_todayGames);
-            CurrentGame = GetNextGame();
         }
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    void Start()
+    {
+        StartDay(_currentDay);
+    }
+
+    private void StartDay(int day)
+    {
+        _currentDay = day;
+        _todayGames = new List<GameDataSO>(_days[day].games);
+        ShuffleGames(_todayGames);
+        StartNextGame();
+    }
+
+    private void StartNextGame()
+    {
+        // Clean up the previous folder and its items
+        FolderManager.Instance.ClearFolder();
+
+        CurrentGame = GetNextGame();
+        if (CurrentGame != null)
+        {
+            FolderManager.Instance.CreateFolder(CurrentGame, _folderSpawnPosition);
+        }
+        else
+        {
+            Debug.LogWarning("No more games for today.");
         }
     }
 
@@ -55,7 +84,7 @@ public class GameManager : MonoBehaviour
         _days[day].games.Add(game);
     }
 
-    public GameDataSO GetNextGame()
+    private GameDataSO GetNextGame()
     {
         if (_todayGames != null && _todayGames.Count > 0)
         {
@@ -76,10 +105,4 @@ public class GameManager : MonoBehaviour
             list[j] = temp;
         }
     }
-
-    private void CreateFolder()
-    {
-        TableManager.Instance.CreateFolder();
-    }
 }
-

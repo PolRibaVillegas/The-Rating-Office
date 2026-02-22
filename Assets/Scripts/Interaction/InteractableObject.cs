@@ -1,12 +1,17 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     private Canvas _canvas;
     protected RectTransform _rectTransform;
     private CanvasGroup _canvasGroup;
+    public event Action OnContainedClicked;
+    public bool isContained { get; private set; }
+    public bool isBeingInspected { get; set; }
+
+    protected virtual bool bringToFrontOnInteract => true;
 
     private float _lastClickTime;
     private const float DOUBLE_CLICK_TIME = 0.3f;
@@ -18,18 +23,30 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
         _canvasGroup = GetComponent<CanvasGroup>();
     }
 
+    public void SetContained(bool contained)
+    {
+        isContained = contained;
+        if (!contained)
+            OnContainedClicked = null;
+    }
+    
     public void OnPointerClick(PointerEventData eventData)
     {
         // Doble Click Detection
         float timeSinceLastClick = Time.time - _lastClickTime;
         if (timeSinceLastClick <= DOUBLE_CLICK_TIME)
         {
+            if (isContained)
+            {
+                OnContainedClicked?.Invoke();
+                return;
+            }
             OnDoubleClick();
         }
         _lastClickTime = Time.time;
 
-        // Set it as last child to be rendered on top of UI
-        transform.SetAsLastSibling();
+        if(bringToFrontOnInteract)
+            transform.SetAsLastSibling();
     }
 
     protected virtual void OnDoubleClick()
@@ -38,8 +55,14 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (isContained)
+        {
+            OnContainedClicked?.Invoke();
+            return;
+        }
         _canvasGroup.blocksRaycasts = false;
-        transform.SetAsLastSibling();
+        if(bringToFrontOnInteract)
+            transform.SetAsLastSibling();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -47,7 +70,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
         _rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
     }
 
-    public void OnEndDrag(PointerEventData eventData)
+    public virtual void OnEndDrag(PointerEventData eventData)
     {
         _canvasGroup.blocksRaycasts = true;
     }

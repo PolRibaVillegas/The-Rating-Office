@@ -1,0 +1,17 @@
+using System;
+using UnityEngine;
+
+public static class GameEvents
+{
+    public static Action OnFolderOpened;
+    public static Action OnFolderClosed;
+
+    public static Action OnObjectDropped;
+    
+    public static Action<InteractableObject> OnObjectInspected;
+
+    public static void TriggerFolderOpened() => OnFolderOpened?.Invoke();
+    public static void TriggerFolderClosed() => OnFolderClosed?.Invoke();
+    public static void TriggerObjectDropped() => OnObjectDropped?.Invoke();
+    public static void TriggerObjectInspected(InteractableObject gameObject) => OnObjectInspected?.Invoke(gameObject);
+}

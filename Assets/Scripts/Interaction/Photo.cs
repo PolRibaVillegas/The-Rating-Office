@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class Photo : InteractableObject
@@ -13,6 +14,18 @@ public class Photo : InteractableObject
 
     protected override void OnDoubleClick()
     {
-        InspectionManager.Instance.OpenPhoto(_image.sprite);
+        //InspectionManager.Instance.OpenPhoto(_image.sprite);
+        if (!isBeingInspected)
+        {
+            GameEvents.OnObjectInspected(this);
+            isBeingInspected = true;
+        }
+    }
+    
+    public override void OnEndDrag(PointerEventData eventData)
+    {
+        base.OnEndDrag(eventData);
+        GameEvents.TriggerObjectDropped();
+        
     }
 }

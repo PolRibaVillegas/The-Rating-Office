@@ -8,6 +8,14 @@ public class Document : InteractableObject
     [SerializeField] private TextMeshProUGUI companyText;
     [SerializeField] private TextMeshProUGUI descriptionText;
 
+    public void Awake()
+    {
+        base.Awake();
+        nameText.enabled = false;
+        companyText.enabled = false;
+        descriptionText.enabled = false;
+    }
+    
     public void Initialize()
     {
         GameDataSO data = GameManager.Instance.CurrentGame;
@@ -26,6 +34,9 @@ public class Document : InteractableObject
         {
             GameEvents.OnObjectInspected(this);
             isBeingInspected = true;
+            nameText.enabled = true;
+            companyText.enabled = true;
+            descriptionText.enabled = true;
         }
     }
 

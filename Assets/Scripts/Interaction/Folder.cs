@@ -9,6 +9,7 @@ public class Folder : InteractableObject, IDropHandler
     [Header("Visual Configuration")]
     [SerializeField] private Sprite _closedSprite;
     [SerializeField] private Sprite _openSprite;
+    [SerializeField] private Image stampInk;
 
     [Header("Opening Animation")]
     [SerializeField] private float _spreadRadius = 300f;
@@ -21,6 +22,7 @@ public class Folder : InteractableObject, IDropHandler
     [SerializeField] private Vector3 _containedItemsPos = new (800, 0, 0);
     private int _itemsToContain;
     private bool _isOpen;
+    private bool _hasBeenOpened;
 
     public override void Awake()
     {
@@ -28,6 +30,7 @@ public class Folder : InteractableObject, IDropHandler
         _image = GetComponent<Image>();
         _image.sprite = _closedSprite;
         transform.SetAsLastSibling();
+        stampInk.enabled = false;
     }
 
     public void Initialize(GameDataSO gameData)
@@ -61,6 +64,7 @@ public class Folder : InteractableObject, IDropHandler
 
         if (_isOpen)
         {
+            _hasBeenOpened = true;
             Open();
             GameEvents.TriggerFolderOpened();
         }
@@ -100,12 +104,8 @@ public class Folder : InteractableObject, IDropHandler
         documentation.transform.SetAsLastSibling();
         _items.Add(documentation.gameObject);
         
-        Debug.Log(interactable);
-        
         interactable.SetContained(true);
         interactable.OnContainedClicked += () => ReleaseItem(documentation);
-        
-        Debug.Log(interactable);
     }
     
     private void ReleaseItem(GameObject item)
@@ -140,9 +140,18 @@ public class Folder : InteractableObject, IDropHandler
         GameObject dropped = eventData.pointerDrag;
         if (dropped == null) return;
 
-        if (!dropped.TryGetComponent<Document>(out var document) &&
-            !dropped.TryGetComponent<Photo>(out var photo)) return;
-        
-        AddDocumentation(dropped);
+        if (dropped.TryGetComponent<Document>(out var document) ||
+            dropped.TryGetComponent<Photo>(out var photo))
+        {
+            AddDocumentation(dropped);
+            return;
+        }
+
+        if (dropped.TryGetComponent<Stamp>(out var stamp) && !_isOpen && _hasBeenOpened)
+        {
+            stampInk.sprite = stamp.inkSprite;
+            stampInk.SetNativeSize();
+            stampInk.enabled = true;
+        }
     }
 }

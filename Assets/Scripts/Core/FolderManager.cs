@@ -73,6 +73,7 @@ public class FolderManager : MonoBehaviour
             {
                 GameObject docGO = Instantiate(_documentPrefab, canvas);
                 SetupItem(docGO, _maxDocumentSize);
+                docGO.GetComponent<Document>().Initialize();
                 docGO.SetActive(false);
                 CurrentFolder.AddDocumentation(docGO);
             }

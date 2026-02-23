@@ -55,6 +55,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (isBeingInspected) return;
         if (isContained)
         {
             OnContainedClicked?.Invoke();
@@ -67,6 +68,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (isBeingInspected) return;
         _rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
     }
 

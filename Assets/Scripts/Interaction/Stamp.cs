@@ -5,7 +5,7 @@ public class Stamp : InteractableObject
 {
     protected override bool bringToFrontOnInteract => true;
     
-    [SerializeField] private bool isApproved;
+    [SerializeField] public bool isApproved;
     [SerializeField] public Sprite inkSprite;
     
     [SerializeField] private Vector2 _originalPosition;

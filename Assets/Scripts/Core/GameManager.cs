@@ -13,15 +13,10 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [Header("Folder Configuration")]
-    [SerializeField] private Vector2 _folderSpawnPosition = new Vector2(0, 0);
-
     [Header("Game Data")]
     [SerializeField] private List<DayData> _days;
     [SerializeField] private List<GameDataSO> _todayGames;
-
-    public GameDataSO CurrentGame { get; private set; }
-
+    
     private int _currentDay = 0;
 
     void Awake()
@@ -47,23 +42,7 @@ public class GameManager : MonoBehaviour
         _currentDay = day;
         _todayGames = new List<GameDataSO>(_days[day].games);
         ShuffleGames(_todayGames);
-        StartNextGame();
-    }
-
-    private void StartNextGame()
-    {
-        // Clean up the previous folder and its items
-        FolderManager.Instance.ClearFolder();
-
-        CurrentGame = GetNextGame();
-        if (CurrentGame != null)
-        {
-            FolderManager.Instance.CreateFolder(CurrentGame, _folderSpawnPosition);
-        }
-        else
-        {
-            Debug.LogWarning("No more games for today.");
-        }
+        FolderManager.Instance.CreateFolders(_todayGames);
     }
 
     public void changeScene(string sceneName)

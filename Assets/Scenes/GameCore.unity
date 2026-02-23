@@ -252,6 +252,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 584265285}
+  - {fileID: 1066143761}
+  - {fileID: 645215324}
   - {fileID: 1469648498}
   - {fileID: 214521841}
   m_Father: {fileID: 1722513328}
@@ -361,17 +363,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 645215323}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1722513328}
+  m_Father: {fileID: 418453029}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -487.01556, y: 289.794}
-  m_SizeDelta: {x: 124.15, y: 180.5}
+  m_AnchoredPosition: {x: -601.1418, y: -70.675}
+  m_SizeDelta: {x: 166.01, y: 241.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &645215325
 MonoBehaviour:
@@ -455,7 +457,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d40b817a2a40f084c9783e0c428ca440, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _folderSpawnPosition: {x: 0, y: 0}
   _days:
   - dayName: 
     games:
@@ -633,17 +634,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1066143760}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1722513328}
+  m_Father: {fileID: 418453029}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -623.8629, y: 289.79437}
-  m_SizeDelta: {x: 124.15, y: 180.5}
+  m_AnchoredPosition: {x: -602.03674, y: 241.96198}
+  m_SizeDelta: {x: 167.8, y: 243.96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1066143762
 MonoBehaviour:
@@ -1103,6 +1104,7 @@ MonoBehaviour:
   _maxDocumentSize: {x: 250, y: 500}
   _maxPhotoSize: {x: 300, y: 300}
   _interactableWorld: {fileID: 418453029}
+  _remainFoldersPosition: {fileID: 1066143761}
 --- !u!4 &1505296000
 Transform:
   m_ObjectHideFlags: 0
@@ -1263,8 +1265,6 @@ RectTransform:
   m_Children:
   - {fileID: 418453029}
   - {fileID: 1127677078}
-  - {fileID: 1066143761}
-  - {fileID: 645215324}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

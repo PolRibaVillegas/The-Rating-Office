@@ -24,6 +24,9 @@ public class Folder : InteractableObject, IDropHandler
     private bool _isOpen;
     private bool _hasBeenOpened;
 
+    [SerializeField] public GameDataSO gameData;
+    [SerializeField] private bool _isApproved;
+    
     public override void Awake()
     {
         base.Awake();
@@ -35,6 +38,7 @@ public class Folder : InteractableObject, IDropHandler
 
     public void Initialize(GameDataSO gameData)
     {
+        this.gameData = gameData;
         FolderManager.Instance.CreateItemsForGame(gameData);
         _itemsToContain = _items.Count;
     }
@@ -149,6 +153,7 @@ public class Folder : InteractableObject, IDropHandler
 
         if (dropped.TryGetComponent<Stamp>(out var stamp) && !_isOpen && _hasBeenOpened)
         {
+            _isApproved = stamp.isApproved;
             stampInk.sprite = stamp.inkSprite;
             stampInk.SetNativeSize();
             stampInk.enabled = true;

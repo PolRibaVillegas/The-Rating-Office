@@ -16,10 +16,8 @@ public class Document : InteractableObject
         descriptionText.enabled = false;
     }
     
-    public void Initialize()
+    public void Initialize(GameDataSO data)
     {
-        GameDataSO data = GameManager.Instance.CurrentGame;
-
         if (data != null) {
             nameText.text = data.gameTitle;
             companyText.text = data.companyName;

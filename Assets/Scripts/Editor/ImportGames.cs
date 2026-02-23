@@ -36,17 +36,18 @@ public class ImportGames
 
             GameDataSO game = ScriptableObject.CreateInstance<GameDataSO>();
 
-            game.gameTitle = data[2];
-            game.companyName = data[3];
-            game.description = data[4];
-            //game.hasViolence = bool.Parse(data[4]);
+            game.isCensored = bool.Parse(data[1]);
+            game.gameTitle = data[3];
+            game.companyName = data[4];
+            game.description = data[5];
+            game.history = data[6];
             game.photoSprites = new Sprite[3] {
-                LoadSprite(data[1] + "_01"),
-                LoadSprite(data[1] + "_02"),
-                LoadSprite(data[1] + "_03")
+                LoadSprite(data[2] + "_01"),
+                LoadSprite(data[2] + "_02"),
+                LoadSprite(data[2] + "_03")
             };
 
-            string fileName = data[1] + ".asset";
+            string fileName = data[2] + ".asset";
             string path = "Assets/ScriptableObjects/Games/" + fileName;
 
             AssetDatabase.CreateAsset(game, path);

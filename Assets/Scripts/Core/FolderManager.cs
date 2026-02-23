@@ -17,7 +17,10 @@ public class FolderManager : MonoBehaviour
     [SerializeField] private Vector2 _maxDocumentSize = new (250f, 500f);
     [SerializeField] private Vector2 _maxPhotoSize = new (300f, 300f);
     
+    [Header("Folder Configuration")]
     [SerializeField] private Transform _interactableWorld;
+    [SerializeField] private RectTransform _remainFoldersPosition;
+
     void Awake()
     {
         if (Instance == null)
@@ -30,11 +33,20 @@ public class FolderManager : MonoBehaviour
         }
     }
 
-    public void CreateFolder(GameDataSO gameData, Vector2 spawnPosition)
+    public void CreateFolders(List<GameDataSO> games)
+    {
+        ClearFolder();
+        for (int i = 0; i < games.Count; i++)
+        {
+            CreateFolder(games[i]);
+        }
+    }
+    
+    public void CreateFolder(GameDataSO gameData)
     {
         GameObject folderGO = Instantiate(_folderPrefab, _interactableWorld);
         RectTransform folderRT = folderGO.GetComponent<RectTransform>();
-        folderRT.anchoredPosition = spawnPosition;
+        folderRT.anchoredPosition = _remainFoldersPosition.transform.localPosition;
 
         Folder folderComponent = folderGO.GetComponent<Folder>();
         CurrentFolder = folderComponent;
@@ -73,7 +85,7 @@ public class FolderManager : MonoBehaviour
             {
                 GameObject docGO = Instantiate(_documentPrefab, canvas);
                 SetupItem(docGO, _maxDocumentSize);
-                docGO.GetComponent<Document>().Initialize();
+                docGO.GetComponent<Document>().Initialize(gameData);
                 docGO.SetActive(false);
                 CurrentFolder.AddDocumentation(docGO);
             }

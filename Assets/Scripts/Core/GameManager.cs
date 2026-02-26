@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+using UnityEngine.UIElements;
+using System;
 
 [System.Serializable]
 public class DayData
@@ -16,8 +19,11 @@ public class GameManager : MonoBehaviour
     [Header("Game Data")]
     [SerializeField] private List<DayData> _days;
     [SerializeField] private List<GameDataSO> _todayGames;
-    
+
+    private List<bool> _gamesWellRated;
+
     private int _currentDay = 0;
+    private bool _dayAproved = false;
 
     void Awake()
     {
@@ -39,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     private void StartDay(int day)
     {
+        _gamesWellRated = new List<bool>();
         _currentDay = day;
         _todayGames = new List<GameDataSO>(_days[day].games);
         ShuffleGames(_todayGames);

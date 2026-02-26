@@ -21,6 +21,9 @@ public class FolderManager : MonoBehaviour
     [SerializeField] private Transform _interactableWorld;
     [SerializeField] private RectTransform _remainFoldersPosition;
 
+    private List<Folder> _foldersRatted = new List<Folder>();
+    private List<bool> _gamesWellRated = new List<bool>();
+
     void Awake()
     {
         if (Instance == null)
@@ -51,6 +54,7 @@ public class FolderManager : MonoBehaviour
         Folder folderComponent = folderGO.GetComponent<Folder>();
         CurrentFolder = folderComponent;
         folderComponent.Initialize(gameData);
+        //TODO, afegir les carpetas a la llista per poder gestionar-las
     }
 
     public void ClearFolder()

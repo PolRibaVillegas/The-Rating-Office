@@ -5,12 +5,12 @@ public class TimeManager : MonoBehaviour
     public static TimeManager Instance { get; private set; }
 
     [SerializeField] private float _dayDuration = 60f*8f; // Duration of day in seconds (8 minutes)
-    private float _currentTime = 0f; // Current time in seconds
+    private float _currentTime = 0f;
 
     private bool _timeRunning = false;
 
-    [SerializeField] private GameObject _clockPrefab; // Prefab for the clock UI element
-    [SerializeField] private Transform _clockParent;
+    [SerializeField] private GameObject _clockPrefab; // Prefab for the clock UI element // TODO, provably will need to be done with TextMeshPro
+    [SerializeField] private Transform _clockParent; // Position of the Prefab  // TODO, provably will be removed if it's done with the TextMeshPro
 
     void Awake()
     {
@@ -26,7 +26,8 @@ public class TimeManager : MonoBehaviour
 
     void Start()
     {
-        this._clockPrefab = Instantiate(this._clockPrefab, this._clockParent);
+        if(_clockPrefab != null)
+            this._clockPrefab = Instantiate(this._clockPrefab, this._clockParent);
     }
 
     void Update()
@@ -56,7 +57,7 @@ public class TimeManager : MonoBehaviour
     private void EndDay()
     {
         _timeRunning = false;
-        GameManager.Instance.changeScene("EndDayScene");
+        GameEvents.TriggerTimeFinish();
     }
 
     private void UpdateClockUI()
@@ -65,6 +66,6 @@ public class TimeManager : MonoBehaviour
         // els segons serien minuts i els minuts serien hores.
         int min = Mathf.FloorToInt(_currentTime / 60f);
         int sec = Mathf.FloorToInt(_currentTime % 60f);
-        // Aquí podríes actualizar el text del clock en el format "HH:MM"
+        // Aquï¿½ podrï¿½es actualizar el text del clock en el format "HH:MM"
     }
 }

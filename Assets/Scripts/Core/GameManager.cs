@@ -12,6 +12,13 @@ public class DayData
     public List<GameDataSO> games;
 }
 
+public enum SceneNames{
+    MainMenu,
+    GameCore,
+    EndDay,
+    AnimationScene
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -21,9 +28,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<GameDataSO> _todayGames;
 
     private List<bool> _gamesWellRated;
-
     private int _currentDay = 0;
-    private bool _dayAproved = false;
 
     void Awake()
     {
@@ -38,9 +43,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        GameEvents.OnTimeFinish += EndDay;
+    }
+
+    void OnDisable()
+    {
+        GameEvents.OnTimeFinish -= EndDay;
+    }
+    
     void Start()
     {
         StartDay(_currentDay);
+        TimeManager.Instance.RunTime();
     }
 
     private void StartDay(int day)
@@ -52,9 +68,9 @@ public class GameManager : MonoBehaviour
         FolderManager.Instance.CreateFolders(_todayGames);
     }
 
-    public void changeScene(string sceneName)
+    private void EndDay()
     {
-        SceneManager.LoadScene(sceneName);
+        SceneManager.LoadScene(SceneNames.EndDay.ToString());
     }
 
     public void ClearDays()
@@ -69,7 +85,12 @@ public class GameManager : MonoBehaviour
     {
         _days[day].games.Add(game);
     }
-
+    
+    public List<bool> GetGamesWellRated()
+    {
+        return _gamesWellRated;
+    }
+    
     private GameDataSO GetNextGame()
     {
         if (_todayGames != null && _todayGames.Count > 0)
@@ -85,7 +106,7 @@ public class GameManager : MonoBehaviour
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
-            int j = Random.Range(0, i + 1);
+            int j = UnityEngine.Random.Range(0, i + 1);
             GameDataSO temp = list[i];
             list[i] = list[j];
             list[j] = temp;

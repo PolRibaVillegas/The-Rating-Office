@@ -12,7 +12,7 @@ public static class GameEvents
     public static Action<InteractableObject> OnObjectInspected;
     public static Action OnObjectInspectionClosed;
 
-    public static Action OnTimeFinish;
+    public static Action OnTimeFinish; // i use this event in TimeManager
 
     public static void TriggerFolderOpened() => OnFolderOpened?.Invoke();
     public static void TriggerFolderClosed() => OnFolderClosed?.Invoke();
@@ -21,5 +21,5 @@ public static class GameEvents
     public static void TriggerObjectInspected(InteractableObject gameObject) => OnObjectInspected?.Invoke(gameObject);
     public static void TriggerObjectInspectionClosed() => OnObjectInspectionClosed?.Invoke();
 
-    public static void TriggerTimeFinish() => OnTimeFinish?.Invoke();
+    public static void TriggerTimeFinish() => OnTimeFinish?.Invoke(); // for TimeManager
 }

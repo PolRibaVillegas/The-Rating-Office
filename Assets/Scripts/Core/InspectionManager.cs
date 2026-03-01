@@ -6,40 +6,29 @@ public class InspectionManager : MonoBehaviour
 {
     public static InspectionManager instance { get; private set; }
 
-    [Header("Document Prefab")]
+    [SerializeField] private RectTransform _inspectionLayer;
     [SerializeField] private GameObject documentDisplayPrefab;
 
-    private InteractableObject currentInspectedObject;
-    private DocumentDisplay currentDocumentDisplay;
-    private Transform lastParent;
-    private Vector3 originalScale;
-    private Vector3 originalPosition;
-    private Quaternion originalRotation;
-    
     private Image blackMask;
+    private RectTransform _objectContainer;
+    
+    private Image currentPhotoDisplay;
+    private DocumentDisplay currentDocumentDisplay;
+    private Document currentDocument;
     
     void Awake()
     {
         if (instance == null)
         {
             instance = this;
-            blackMask = GetComponent<Image>();
+            _objectContainer = _inspectionLayer.GetChild(0).GetComponent<RectTransform>();
+            blackMask = _inspectionLayer.GetComponent<Image>();
             blackMask.enabled = false;
         }
         else
         {
             Destroy(gameObject);
         }
-    }
-
-    private void OnEnable()
-    {
-        GameEvents.OnObjectInspected += InspectObject;
-    }
-
-    private void OnDisable()
-    {
-        GameEvents.OnObjectInspected -= InspectObject;
     }
 
     private void Update()
@@ -50,60 +39,103 @@ public class InspectionManager : MonoBehaviour
         }
     }
 
-    public void InspectObject(InteractableObject objectToInspect)
+    public void DisplayPhoto(Sprite photoSprite)
     {
-        currentInspectedObject = objectToInspect;
+        CloseCurrentInspection();
+
+        // Create a temporary Image in the inspection layer
+        GameObject photoDisplayGO = new GameObject("PhotoDisplay");
+        photoDisplayGO.transform.SetParent(_objectContainer, false);
+        
+        currentPhotoDisplay = photoDisplayGO.AddComponent<Image>();
+        currentPhotoDisplay.sprite = photoSprite;
+        
+        // Add AspectRatioFitter to maintain sprite's aspect ratio
+        AspectRatioFitter aspectRatioFitter = photoDisplayGO.AddComponent<AspectRatioFitter>();
+        aspectRatioFitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        aspectRatioFitter.aspectRatio = (float)photoSprite.texture.width / photoSprite.texture.height;
+        
+        // Add LayoutElement to limit photo size
+        LayoutElement layoutElement = photoDisplayGO.AddComponent<LayoutElement>();
+        layoutElement.preferredWidth = 800f;  // Maximum width
+        layoutElement.preferredHeight = 600f; // Maximum height
+        
+        // Center the photo in the inspection layer
+        RectTransform rectTransform = photoDisplayGO.GetComponent<RectTransform>();
+        rectTransform.anchorMin = Vector2.one * 0.5f;
+        rectTransform.anchorMax = Vector2.one * 0.5f;
+        rectTransform.pivot = Vector2.one * 0.5f;
+        rectTransform.anchoredPosition = Vector2.zero;
+        
+        blackMask.enabled = true;
+    }
+    
+    public void InspectObject(InteractableObject objectToInspect, float scale = 2f)
+    {
+        CloseCurrentInspection();
+        
         Transform inspectedObject = objectToInspect.transform;
         
-        lastParent = inspectedObject.parent;
-        originalScale = inspectedObject.localScale;
-        originalPosition = inspectedObject.localPosition;
-        originalRotation = inspectedObject.localRotation;
-        
-        inspectedObject.SetParent(transform.parent);
+        inspectedObject.SetParent(_objectContainer);
         inspectedObject.SetAsLastSibling();
         inspectedObject.localPosition = Vector3.zero;
         inspectedObject.localRotation = Quaternion.identity;
-        inspectedObject.localScale = Vector3.one * 2f;
+        inspectedObject.localScale = Vector3.one * scale;
         
         objectToInspect.isBeingInspected = true;
         blackMask.enabled = true;
     }
 
-    public void OpenDocument(DocumentDataSO documentData, GameDataSO gameData)
+    public void OpenDocument(DocumentDataSO documentData, GameDataSO gameData, Document document = null)
     {
-        CloseCurrentDocument();
+        CloseCurrentInspection();
 
-        GameObject docDisplayGO = Instantiate(documentDisplayPrefab, transform);
+        currentDocument = document;  // Store reference to reset state later
+        
+        GameObject docDisplayGO = Instantiate(documentDisplayPrefab, _inspectionLayer);
         currentDocumentDisplay = docDisplayGO.GetComponent<DocumentDisplay>();
         currentDocumentDisplay.Initialize(documentData, gameData);
 
         blackMask.enabled = true;
-        GameEvents.OnObjectInspected?.Invoke(currentInspectedObject);
     }
     
     public void FinishInspection()
     {
         blackMask.enabled = false;
         
-        if (currentInspectedObject != null)
-        {
-            currentInspectedObject.transform.SetParent(lastParent);
-            currentInspectedObject.transform.localScale = originalScale;
-            currentInspectedObject.transform.localPosition = originalPosition;
-            currentInspectedObject.transform.localRotation = originalRotation;
-            currentInspectedObject.isBeingInspected = false;
-        }
-
-        CloseCurrentDocument();
+        ClosePhotoDisplay();
+        CloseDocumentDisplay();
+        
+        GameEvents.OnInspectionFinished?.Invoke();
     }
 
-    private void CloseCurrentDocument()
+    private void CloseCurrentInspection()
+    {
+        ClosePhotoDisplay();
+        CloseDocumentDisplay();
+    }
+
+    private void ClosePhotoDisplay()
+    {
+        if (currentPhotoDisplay != null)
+        {
+            Destroy(currentPhotoDisplay.gameObject);
+            currentPhotoDisplay = null;
+        }
+    }
+
+    private void CloseDocumentDisplay()
     {
         if (currentDocumentDisplay != null)
         {
             Destroy(currentDocumentDisplay.gameObject);
             currentDocumentDisplay = null;
+        }
+        
+        if (currentDocument != null)
+        {
+            currentDocument.isBeingInspected = false;
+            currentDocument = null;
         }
     }
 }

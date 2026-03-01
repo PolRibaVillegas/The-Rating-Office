@@ -14,11 +14,10 @@ public class Photo : InteractableObject
 
     protected override void OnDoubleClick()
     {
-        //InspectionManager.Instance.OpenPhoto(_image.sprite);
         if (!isBeingInspected)
         {
-            GameEvents.OnObjectInspected(this);
-            isBeingInspected = true;
+            GameEvents.OnPhotoInspected?.Invoke();
+            InspectionManager.instance.DisplayPhoto(_image.sprite);
         }
     }
     
@@ -26,6 +25,6 @@ public class Photo : InteractableObject
     {
         base.OnEndDrag(eventData);
         GameEvents.TriggerObjectDropped();
-        
+
     }
 }

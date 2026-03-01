@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TimeManager : MonoBehaviour
 {
@@ -9,9 +10,11 @@ public class TimeManager : MonoBehaviour
 
     private bool _timeRunning = false;
 
-    [SerializeField] private GameObject _clockPrefab; // Prefab for the clock UI element // TODO, provably will need to be done with TextMeshPro
-    [SerializeField] private Transform _clockParent; // Position of the Prefab  // TODO, provably will be removed if it's done with the TextMeshPro
-
+    [SerializeField] private Image _lightOverlay;
+    [SerializeField] private float _initialTransparency = 0.2f;
+    [SerializeField] private float _finalTransparency = 1f;
+    
+    [SerializeField] private Clock _clock;
     void Awake()
     {
         if (Instance == null)
@@ -26,8 +29,9 @@ public class TimeManager : MonoBehaviour
 
     void Start()
     {
-        if(_clockPrefab != null)
-            this._clockPrefab = Instantiate(this._clockPrefab, this._clockParent);
+        Color overlayColor = _lightOverlay.color;
+        overlayColor.a = _initialTransparency;
+        _lightOverlay.color = overlayColor;
     }
 
     void Update()
@@ -35,6 +39,10 @@ public class TimeManager : MonoBehaviour
         if (_timeRunning)
         {
             _currentTime += Time.deltaTime;
+            float lerpValue = Mathf.Clamp01(_currentTime / _dayDuration);
+            Color overlayColor = _lightOverlay.color;
+            overlayColor.a = Mathf.Lerp(_initialTransparency, _finalTransparency, lerpValue);
+            _lightOverlay.color = overlayColor;
             if (_currentTime >= _dayDuration)
             {
                 _currentTime = 0f;
@@ -62,10 +70,9 @@ public class TimeManager : MonoBehaviour
 
     private void UpdateClockUI()
     {
-        // TODO, si pots actualitzar el text del rellotge dijital fent servir textmesh pro per ejemple.
-        // els segons serien minuts i els minuts serien hores.
-        int min = Mathf.FloorToInt(_currentTime / 60f);
-        int sec = Mathf.FloorToInt(_currentTime % 60f);
-        // Aqu� podr�es actualizar el text del clock en el format "HH:MM"
+        int hour = Mathf.FloorToInt(_currentTime / 60f);
+        int min = Mathf.FloorToInt(_currentTime % 60f);
+        
+        _clock.UpdateTime(hour, min);
     }
 }

@@ -17,8 +17,9 @@ public class Document : InteractableObject
     {
         if (!isBeingInspected)
         {
+            isBeingInspected = true;
             GameEvents.OnDocumentInspected?.Invoke();
-            InspectionManager.instance.OpenDocument(_documentData, _gameData);
+            InspectionManager.instance.OpenDocument(_documentData, _gameData, this);
         }
     }
 

@@ -18,7 +18,7 @@ public class FolderManager : MonoBehaviour
     [SerializeField] private Vector2 _maxPhotoSize = new (300f, 300f);
     
     [Header("Folder Configuration")]
-    [SerializeField] private Transform _interactableWorld;
+    [SerializeField] private Transform _ratingZone;
     [SerializeField] private RectTransform _remainFoldersPosition;
     [SerializeField] private DetectFolder _detectFolder;
 
@@ -64,7 +64,7 @@ public class FolderManager : MonoBehaviour
     
     public void CreateFolder(GameDataSO gameData)
     {
-        GameObject folderGO = Instantiate(_folderPrefab, _interactableWorld);
+        GameObject folderGO = Instantiate(_folderPrefab, _ratingZone);
         RectTransform folderRT = folderGO.GetComponent<RectTransform>();
         folderRT.anchoredPosition = _remainFoldersPosition.transform.localPosition;
 

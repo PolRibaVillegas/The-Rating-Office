@@ -175,4 +175,9 @@ public class FolderManager : MonoBehaviour
     {
         return _currentFolder;
     }
+    
+    public List<bool> GetGamesWellRated()
+    {
+        return _gamesWellRated;
+    }
 }

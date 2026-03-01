@@ -37,8 +37,21 @@ public class EndDayController : MonoBehaviour
 			if (gameRated) _gamesWellRated++;
 			_totalGames++;
 		}
-		
+
 		if (_gamesWellRated < _totalGames)
 			_dayApproved = false;
+		else
+			_dayApproved = true;
+		
+		Debug.Log("The total number of games you ratted today is: " + _totalGames);
+		Debug.Log("The number of games you ratted well  today is:" + _gamesWellRated);
+		Debug.Log("The number of games you ratted bad  today is:" + (_totalGames - _gamesWellRated));
+		
+		if (_dayApproved)
+			Debug.Log("Congratulations! You have approved the day!");
+		else
+		{
+			Debug.Log("Congratulations! You have not approved the day!");
+		}
     }
 }

@@ -9,7 +9,6 @@ public class DetectFolder : MonoBehaviour, IDropHandler
 
         if (eventData.pointerDrag.TryGetComponent<Folder>(out var folder) && folder.Equals(FolderManager.Instance.GetCurrentFolder())&& folder.IsRatted())
         {
-            Debug.Log("¡Una carpeta ha sido soltada sobre la zona de entrega!"); //TODO quitar el debug
             GameEvents.TriggerFolderDropped();
         }
     }

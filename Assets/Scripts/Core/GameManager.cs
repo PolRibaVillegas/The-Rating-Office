@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
 
     private void EndDay()
     {
-        Debug.Log("Vamos que nos vamos");
+        _gamesWellRated = FolderManager.Instance.GetGamesWellRated();
         SceneManager.LoadScene(SceneNames.EndDay.ToString());
     }
 

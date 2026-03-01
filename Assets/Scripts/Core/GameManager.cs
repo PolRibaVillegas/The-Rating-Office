@@ -17,7 +17,7 @@ public enum SceneNames{
     MainMenu,
     GameCore,
     EndDay,
-    AnimationScene
+    IntroductionAnimation
 }
 
 public class GameManager : MonoBehaviour
@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<DayData> _days;
     [SerializeField] private List<GameDataSO> _todayGames;
 
+    private bool _timeFinished = false;
     private List<bool> _gamesWellRated;
     private int _currentDay = 0;
 
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(this.gameObject);
         }
         else
         {
@@ -47,19 +48,38 @@ public class GameManager : MonoBehaviour
     void OnEnable()
     {
         GameEvents.OnTimeFinish += EndDay;
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDisable()
     {
         GameEvents.OnTimeFinish -= EndDay;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
     
-    void Start() // TODO
+    void Start()
     {
-        StartDay(_currentDay);
-        TimeManager.Instance.RunTime();
+        //TODO this is for debug, remove it later
+        //StartNewGame();
     }
-
+    
+    public void StartNewGame()
+    {
+        // Solo cargamos la escena, NO configuramos nada aquí
+        SceneManager.LoadScene(SceneNames.IntroductionAnimation.ToString());
+    }
+    
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == SceneNames.GameCore.ToString())
+        {
+            StartDay(_currentDay);
+        
+            // Ahora sí es seguro llamar a otros managers
+            if(TimeManager.Instance != null) TimeManager.Instance.RunTime();
+        }
+    }
+    
     private void StartDay(int day)
     {
         _gamesWellRated = new List<bool>();
@@ -69,8 +89,10 @@ public class GameManager : MonoBehaviour
         FolderManager.Instance.CreateFolders(_todayGames);
     }
 
-    private void EndDay()
+    private void EndDay(bool timeFinished)
     {
+        _timeFinished = timeFinished;
+        
         _gamesWellRated = FolderManager.Instance.GetGamesWellRated();
         SceneManager.LoadScene(SceneNames.EndDay.ToString());
     }
@@ -113,5 +135,15 @@ public class GameManager : MonoBehaviour
             list[i] = list[j];
             list[j] = temp;
         }
+    }
+    
+    public bool IsTimeFinished()
+    {
+        return _timeFinished;
+    }
+    
+    public int GetCurrentDay()
+    {
+        return _currentDay+1;
     }
 }

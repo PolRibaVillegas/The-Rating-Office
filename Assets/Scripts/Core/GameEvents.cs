@@ -19,10 +19,10 @@ public static class GameEvents
     public static Action OnInspectionFinished;
 
     public static Action OnFolderDropped;
-
-    public static Action OnTimeFinish;
     
     public static Action SwitchLamp;
+    public static Action<bool> OnTimeFinish;
+    public static Action OnNextScene;
 
     public static void TriggerFolderOpened() => OnFolderOpened?.Invoke();
     public static void TriggerFolderClosed() => OnFolderClosed?.Invoke();
@@ -31,5 +31,6 @@ public static class GameEvents
 
     public static void TriggerFolderDropped() => OnFolderDropped?.Invoke();
 
-    public static void TriggerTimeFinish() => OnTimeFinish?.Invoke(); // for TimeManager
+    public static void TriggerTimeFinish(bool timeFinished) => OnTimeFinish?.Invoke(timeFinished);
+    public static void TriggerNextScene() => OnNextScene?.Invoke();
 }

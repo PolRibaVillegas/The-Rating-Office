@@ -164,7 +164,7 @@ public class FolderManager : MonoBehaviour
         Destroy(_currentFolder.GetComponent<Folder>());
         if (_foldersNotRatted.Count == 0)
         {
-            GameEvents.TriggerTimeFinish();
+            GameEvents.TriggerTimeFinish(false);
             return;
         }
 

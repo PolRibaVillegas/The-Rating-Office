@@ -20,8 +20,11 @@ public class FolderManager : MonoBehaviour
     [Header("Folder Configuration")]
     [SerializeField] private Transform _interactableWorld;
     [SerializeField] private RectTransform _remainFoldersPosition;
+    [SerializeField] private DetectFolder _detectFolder;
 
+    private List<Folder> _foldersNotRatted = new List<Folder>();
     private List<Folder> _foldersRatted = new List<Folder>();
+    private Folder _currentFolder = null;
     private List<bool> _gamesWellRated = new List<bool>();
 
     void Awake()
@@ -36,6 +39,16 @@ public class FolderManager : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        GameEvents.OnFolderDropped += SaveFolder;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnFolderDropped -= SaveFolder;
+    }
+
     public void CreateFolders(List<GameDataSO> games)
     {
         ClearFolder();
@@ -43,6 +56,10 @@ public class FolderManager : MonoBehaviour
         {
             CreateFolder(games[i]);
         }
+        
+        _currentFolder = _foldersNotRatted[_foldersNotRatted.Count - 1];
+        _foldersNotRatted.RemoveAt(_foldersNotRatted.Count - 1);
+        _currentFolder.AbleInteraction();
     }
     
     public void CreateFolder(GameDataSO gameData)
@@ -54,7 +71,9 @@ public class FolderManager : MonoBehaviour
         Folder folderComponent = folderGO.GetComponent<Folder>();
         CurrentFolder = folderComponent;
         folderComponent.Initialize(gameData);
-        //TODO, afegir les carpetas a la llista per poder gestionar-las
+
+        folderComponent.DisableInteraction();
+        _foldersNotRatted.Add(folderComponent);
     }
 
     public void ClearFolder()
@@ -117,5 +136,43 @@ public class FolderManager : MonoBehaviour
         float ratio = Mathf.Min(widthRatio, heightRatio, 1f);
 
         rt.sizeDelta *= ratio;
+    }
+
+    public void SaveFolder()
+    {
+        RectTransform folderRT = _currentFolder.GetComponent<RectTransform>();
+        RectTransform detectFolderRT = _detectFolder.GetComponent<RectTransform>();
+
+        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, detectFolderRT.position);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            folderRT.parent as RectTransform,
+            screenPoint,
+            null,
+            out Vector2 localPoint
+        );
+        folderRT.anchoredPosition = localPoint;
+        int detectFolderIndex = _detectFolder.transform.GetSiblingIndex();
+        folderRT.SetSiblingIndex(detectFolderIndex + 1 + _foldersRatted.Count);
+
+        _currentFolder.DisableInteraction();
+        _foldersRatted.Add(_currentFolder);
+        _gamesWellRated.Add(_currentFolder.IsApproved().Equals(!_currentFolder.gameData.isCensored));
+
+        Destroy(_currentFolder.GetComponent<Folder>());
+        if (_foldersNotRatted.Count == 0)
+        {
+            GameEvents.TriggerTimeFinish();
+            return;
+        }
+
+        _currentFolder = _foldersNotRatted[_foldersNotRatted.Count - 1];
+        _foldersNotRatted.RemoveAt(_foldersNotRatted.Count - 1);
+        _currentFolder.AbleInteraction();
+        _currentFolder.transform.SetAsLastSibling();
+    }
+    
+    public Folder GetCurrentFolder()
+    {
+        return _currentFolder;
     }
 }

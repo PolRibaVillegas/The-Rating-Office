@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using UnityEngine.EventSystems;
 using JetBrains.Annotations;
 using UnityEngine.UIElements;
 using System;
@@ -53,7 +54,7 @@ public class GameManager : MonoBehaviour
         GameEvents.OnTimeFinish -= EndDay;
     }
     
-    void Start()
+    void Start() // TODO
     {
         StartDay(_currentDay);
         TimeManager.Instance.RunTime();
@@ -70,6 +71,7 @@ public class GameManager : MonoBehaviour
 
     private void EndDay()
     {
+        Debug.Log("Vamos que nos vamos");
         SceneManager.LoadScene(SceneNames.EndDay.ToString());
     }
 

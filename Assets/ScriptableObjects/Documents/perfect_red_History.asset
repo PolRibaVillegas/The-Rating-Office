@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: perfect_red_History
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Perfect Red History
+  pages:
+  - "The idea was born from the visceral hatred we felt when playing the Virtual
+    Boy for the first time.\\nIn this story, the player steps into the shoes of Rin,
+    a teenager obsessed with playing the Virtual Boy\u2014which consumes all his
+    free time, his life, and his soul.\\nTo confront this problem, Rin decides, against
+    his will, to go to a psychologist.\\nThe psychologist who will treat him is Dr.
+    Hurtado, who, through a three-session plan, aims to cure Rin's unhealthy obsession.\\nThe
+    sessions are structured as follows: each session will be a minigame inspired
+    by three of the four games Nintendo developed for the Virtual Boy.\\nTeleroboxer\\nMario's
+    Tennis\\nWario Land\\nTo bring this idea to life, we have designed the game in
+    two parts: an interactive story segment and 2D pixel minigames in the style of
+    the Virtual Boy."

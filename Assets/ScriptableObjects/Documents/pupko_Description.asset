@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: pupko_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Pupko Description
+  pages:
+  - Pupko is a 2D game where you play as a small orange octopus. Using cannons, you
+    must stop waves of pirate ships controlled by your enemy, the Kraken.\nThe game
+    is divided into three lanes, where ships appear with math challenges. The player
+    must solve them by placing colored spheres from the left side into the cannons.\nThe
+    game is a tower defense style, where managing resources and quick thinking are
+    important for achieving a high score.

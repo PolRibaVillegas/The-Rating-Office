@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: circus_blibli_History
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Circus Bli Bli History
+  pages:
+  - "Circus Bli Bli is a 2D single-player RPG. The player steps into the shoes of
+    Lula, the anarcho-syndicalist trapeze artist.\\nIn our game, we differentiate
+    between two types of mechanics. On one hand, we have basic mechanics\u2014typical
+    actions like jumping, running, walking, and exploring\u2014which can be performed
+    by any character in our party. On the other hand, we have acquirable mechanics.
+    These mechanics are specific to each character we can recruit into our party.
+    That is, we guide Lula, but she doesn't have Juan the clown's balloon-inflating
+    mechanic\u2014however, if we manage to recruit him into our party, he can teach
+    it to us. Additionally, all mechanics improve as their level increases.\\nThe
+    level-up system in the game is based on the trust we have in ourselves and in
+    our teammates. In other words, as we build better relationships with our companions
+    and through practice, both we and our skills wil"
+  - l develop more fully.

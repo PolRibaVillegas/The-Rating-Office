@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: the_ping_pong_guy_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: The Ping Pong Guy Description
+  pages:
+  - "Martino is a young man determined to prove his worth in the world of international
+    table tennis. From his homeland, he dreams of reaching the top and being recognized
+    as one of the best players in the world. His obsession with ping pong has led
+    him to dedicate every moment of his life to training, perfecting his technique,
+    and pushing his own limits.\\nHis opportunity arrives when he is summoned by
+    the federation to participate in the most prestigious ping pong tournament in
+    the world. There, phase after phase, he must face the best players from each
+    nation\u2014rivals who represent increasingly demanding styles, cultures, and
+    levels of challenge. Each victory not only brings him closer to the title but
+    also tests just how far he is willing to go for his obsession."

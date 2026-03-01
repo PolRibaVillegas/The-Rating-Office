@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: octocook_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Octocook Description
+  pages:
+  - "The player will put himself in the shoes of a cook octopus that turns out that,
+    in order to pay off his debts, he has indebted himself with the most dangerous
+    fat fish of the Bah\xEDa. Our cook has no choice but to leave his skin working,
+    literally, since the customers of this restaurant can be very demanding. The
+    player will have to continue working, which will be complicated as the customers
+    ask for their star dish: Pulpo a la Gallega. Octocook is a Roguelike resource
+    management game, where the player will have to perform different tasks to achieve
+    progress both in the game and in history."

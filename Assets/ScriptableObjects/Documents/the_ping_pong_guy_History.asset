@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: the_ping_pong_guy_History
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: The Ping Pong Guy History
+  pages:
+  - The idea for the game stems from the obsession with self-improvement and the
+    constant need for validation through competition. Table tennis becomes the central
+    axis of Martino's life, a stage where he can prove who he really is.\nThe player
+    will step into Martino's shoes and take part in an internationally structured
+    tournament, facing opponents from different nations, each with unique patterns
+    and difficulty levels. The goal is not only to win the championship but also
+    to reflect how the obsession with ping pong consumes the protagonist, blurring
+    the line between passion and dependency.

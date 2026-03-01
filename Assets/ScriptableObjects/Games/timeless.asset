@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f55b7abe800a02647aa50c789a8c3c1d, type: 3}
+  m_Name: timeless
+  m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
+  isCensored: 0
+  gameTitle: 'Timeless Shadow '
+  companyName: Company
+  documents:
+  - {fileID: 0}
+  - {fileID: 0}
+  photoSprites:
+  - {fileID: 21300000, guid: 8ac5706ad001c994fbc03609925d9acc, type: 3}
+  - {fileID: 21300000, guid: 18a9cbd240eb41947820421be84c6834, type: 3}
+  - {fileID: 21300000, guid: 505941ab73bb980438e9b4b98dc07119, type: 3}

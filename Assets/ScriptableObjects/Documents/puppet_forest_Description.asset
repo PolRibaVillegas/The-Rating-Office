@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: puppet_forest_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Puppet Forest Description
+  pages:
+  - "Yesterday, Nia's family went on an excursion into the forest attached to their
+    garden. They spent the whole day there\u2014it's a family activity they usually
+    do every weekend. But this one was a bit different: Nia lost her favorite doll,
+    Bo. Even though they looked for him, they couldn't find him. Nia holds onto the
+    hope that sooner or later she'll have him back in her hands. And she wants it
+    to be sooner rather than later. That's why she decides to set off on an expedition
+    into the forest, without telling her parents\u2014since they've gone together
+    many times and she knows the path perfectly. As she begins to venture deeper
+    into the forest, everything around her changes. It grows darker, and fog appears.
+    It becomes more and more eerie, and Nia starts to get scared, but she keeps walking
+    because she wants to find the doll\u2014and besides, she no longer knows how
+    to get back home. In this adventure, Nia will"
+  - ' have to face different characters and find Bo. To do so, she must fight against
+    manipulations, nightmares, and the dangers of the forest.'

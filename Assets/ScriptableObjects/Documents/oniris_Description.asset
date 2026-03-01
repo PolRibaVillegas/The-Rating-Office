@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: oniris_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Oniris Description
+  pages:
+  - "Kora is a 10-year-old girl whose emotions are becoming complicated, and she
+    wants to learn how to manage them. It is at this moment that these emotions begin
+    to appear within her dreams. Each dream Kora has is a level inside Oniris, where
+    a single emotion dominates the entire visual design and is reflected throughout
+    the level. In this way, Kora will be able to face and manage her emotions.\\nTo
+    find the way out of each dream, Kora will have the help of different characters
+    she encounters along the way, the Somnivors (bosses), and the Onyx Keys, which
+    are essential to unlocking the door and being able to wake up\u2014keeping in
+    mind that there are also characters who will try to make her journey a bit more
+    complicated. As the days go by, Kora will progress, gaining more knowledge and
+    control over her emotions and herself. It is a path of self-discovery and personal
+    growth, and thanks to this\u2014and the e"
+  - "motional mechanics Kora acquires throughout the levels\u2014she will be able
+    to face puzzles and various adversities with greater confidence."

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: timeless_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Timeless Shadow  Description
+  pages:
+  - "Timeless Shadows is a new narrative platformer where you can play with time,
+    watching how it affects the environment and the characters.\\nYou will solve
+    puzzles using Dorian\u2019s intelligence and the experiences he has gained over
+    centuries. You can explore various dark and bloody settings, running and jumping
+    across platforms placed throughout the levels.\\nAs the player, you take the
+    role of Dorian, a vampire who has lived for centuries and has seen the blessing
+    of immortality slowly turn into a curse. One day, he wakes up and discovers the
+    existence of a relic that can break this curse, and he decides to embark on a
+    journey to find it."

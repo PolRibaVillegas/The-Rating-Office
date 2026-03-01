@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: the_goverment_is_good_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: The Goverment is Good Description
+  pages:
+  - "Hello there fellow citizen!\\nThis days have been crazy, but don\u2019t worry
+    because you are in good hands.\\nYou will never have to worry about anything
+    no more, your loved ones are safe thanks to the laws made by the senator and
+    his crew this last days.\\nOur children will be protected. No more violence,
+    no more indecent content that corrupts our youths.\\nhahaha you will never, ever
+    EVER have to worry about anything !!!!!!! you don\u2019t even need to think\\nSay
+    thank you to your governants\\nThe government is good The government is good
+    The government is good\\nThe government is good The government is good The government
+    is good\\nThe government is good The government is good The government is good\\nThe
+    government is good The government is good The government is good\\nhey you, the
+    one who is censRating the games, just do as we say. and you we\u2019ll be fine\\nThe
+    government is good The government is good The gov"
+  - ernment is good.\nJust fuckin do as we say\nThe government is good The government
+    is good The government is good

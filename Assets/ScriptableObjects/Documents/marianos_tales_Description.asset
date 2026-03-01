@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: marianos_tales_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Mariano's Tales Description
+  pages:
+  - "Tradujase al idioma que el lector desee en el momento de su lectura \\nHar\xE9
+    todo lo que pueda y un poco m\xE1s de lo que pueda si es que eso es posible,
+    y har\xE9 todo lo posible e incluso lo imposible si tambi\xE9n lo imposible es
+    posible, para explicar este juego.\\nHay que fabricar m\xE1quinas que nos permitan
+    seguir fabricando m\xE1quinas, porque lo que no va a hacer nunca la m\xE1quina
+    es fabricar m\xE1quinas y en consecuencia subiremos, ETA es una gran naci\xF3n,
+    y recibiremos nuestra merecida recompensa.\\nLos chuches, nos suben hasta el
+    IVA de los chuches\\nPorque al final del dia un vaso es un vaso y un plato es
+    un plato y lo m\xE1s importante que se puede hacer por vosotros es lo que vosotros
+    pod\xE1is hacer por vosotros\\nIt\xB4s very difficult todo esto, espero que todo
+    haya quedado claro. \\nPD: Todo lo que se refiere a m\xED y que figura all\xED
+    y a los compa\xF1eros de equipo que figuran ah\xED, no es cierto, salvo alguna
+    cosa que"
+  - ' han publicado los medios'

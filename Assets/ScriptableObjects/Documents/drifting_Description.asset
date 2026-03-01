@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: drifting_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Drifting Madness Description
+  pages:
+  - " In 1970s Japan, racers meet in Tokyo to compete\u2014not to be the fastest,
+    but to do the most stylish drifts.\\nThe player can make their own racer and
+    customize their car to become the Drift King, winning in all the city districts.
+    You can also just drive around Tokyo, doing cool drifts and impressing pedestrians.
+    Doing drift combos gives rewards that let you change your car with new vehicles,
+    stickers, exhausts, colors, and more."

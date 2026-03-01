@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: banana_History
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: The Ultimate Banana History
+  pages:
+  - The idea is born from transforming an everyday accident into an endless, oppressive
+    experience that symbolizes the loss of control. The player steps into Joe's shoes,
+    condemned to slide constantly, facing obstacles and learning to master his curse.
+    The mechanics combine exploration with continuous sliding, where every street,
+    square, and corner of the city becomes a challenge to move forward. The story
+    blends humor, tension, and adventure as the player uncovers the connection between
+    Joe's personal curse and the oppression of the city.

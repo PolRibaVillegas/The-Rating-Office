@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: duckey_world_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Duckey World Description
+  pages:
+  - 'Mother Duck has an important mission: to help her ducklings cross the river
+    so they can reach the other side safe and sound, where a secure home and plenty
+    of food await them. But the path isn''t easy. Each duckling must face challenges
+    and solve problems related to math, geography, language, and biology. Only by
+    overcoming these trials can they advance and follow their mother to the other
+    side. With every step, Mother Duck guides her children, ensuring they learn along
+    the way and that, in the end, they can all enjoy a well-deserved rest together
+    and live happily ever after.'

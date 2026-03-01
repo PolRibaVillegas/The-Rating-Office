@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: portal_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Portal Description
+  pages:
+  - "\"No one could predict the appearance of those strange cracks in the sky. At
+    first they were small, but over the years they expanded. From them fell stones,
+    rubble, and various materials\u2014until one day a massive statue fell, resembling
+    some ancient deity. They called this phenomenon \"\"portals.\"\" The years passed,
+    and massive blocks and fragments of ancient structures continued to fall from
+    the portal's opening. The city is now a labyrinth of obstacles, and it's getting
+    worse every day.\\nOur protagonist, Zafiro, tired of the same old excuses and
+    hearing that there's no budget to investigate the portals, decides to embark
+    on an adventure and venture into the obstacle-ridden forest that is the epicenter
+    of the portals. To gather all the pieces, she will have to climb the ruins. If
+    Zafiro achieves her goal in time, she will manage to restore the world to its
+    original state. If not, her world will end "
+  - up swept under the rug of history."

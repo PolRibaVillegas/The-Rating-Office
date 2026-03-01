@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
+  m_Name: giovanni_bros_Description
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
+  title: Giovanni Bros Description
+  pages:
+  - Giovanni and his brother Giulio left their Mediterranean homeland to seek a better
+    life on the other side of the Pacific. But on their first day of unregulated
+    work as plumbers, a mysterious force sucked them down into the depths of the
+    sewers, and they ended up in an unknown magical world. Mushrooms that talk and
+    walk, flowers that try to eat you, and turtles that kidnap princesses and fight
+    you for some unknown reason. Will the two brothers be able to find their bearings
+    in this world?

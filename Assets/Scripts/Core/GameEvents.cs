@@ -7,8 +7,13 @@ public static class GameEvents
     public static Action OnFolderClosed;
 
     public static Action OnObjectDropped;
+    
+    public static Action OnStampPicked;
     public static Action<bool> OnStampPlaced;
     
+    public static Action OnPhotoInspected;
+    public static Action OnDocumentInspected;
+    public static Action OnDocumentTurnPage;
     public static Action<InteractableObject> OnObjectInspected;
     public static Action OnObjectInspectionClosed;
 

@@ -6,7 +6,6 @@ public class GameDataSO : ScriptableObject
     public bool isCensored;
     public string gameTitle;
     public string companyName;
-    public string history;
-    public string description;
+    public DocumentDataSO[] documents;
     public Sprite[] photoSprites;
 }

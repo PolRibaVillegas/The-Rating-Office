@@ -6,21 +6,25 @@ public class InspectionManager : MonoBehaviour
 {
     public static InspectionManager instance { get; private set; }
 
-    [Header("UI Containers")]
-    [SerializeField] private GameObject blackMask;
+    [Header("Document Prefab")]
+    [SerializeField] private GameObject documentDisplayPrefab;
 
     private InteractableObject currentInspectedObject;
+    private DocumentDisplay currentDocumentDisplay;
     private Transform lastParent;
     private Vector3 originalScale;
     private Vector3 originalPosition;
     private Quaternion originalRotation;
+    
+    private Image blackMask;
     
     void Awake()
     {
         if (instance == null)
         {
             instance = this;
-            blackMask.SetActive(false);
+            blackMask = GetComponent<Image>();
+            blackMask.enabled = false;
         }
         else
         {
@@ -63,18 +67,43 @@ public class InspectionManager : MonoBehaviour
         inspectedObject.localScale = Vector3.one * 2f;
         
         objectToInspect.isBeingInspected = true;
-        blackMask.SetActive(true);
+        blackMask.enabled = true;
+    }
+
+    public void OpenDocument(DocumentDataSO documentData, GameDataSO gameData)
+    {
+        CloseCurrentDocument();
+
+        GameObject docDisplayGO = Instantiate(documentDisplayPrefab, transform);
+        currentDocumentDisplay = docDisplayGO.GetComponent<DocumentDisplay>();
+        currentDocumentDisplay.Initialize(documentData, gameData);
+
+        blackMask.enabled = true;
+        GameEvents.OnObjectInspected?.Invoke(currentInspectedObject);
     }
     
     public void FinishInspection()
     {
-        blackMask.SetActive(false);
+        blackMask.enabled = false;
         
-        currentInspectedObject.transform.SetParent(lastParent);
-        currentInspectedObject.transform.localScale = originalScale;
-        currentInspectedObject.transform.localPosition = originalPosition;
-        currentInspectedObject.transform.localRotation = originalRotation;
-        
-        currentInspectedObject.isBeingInspected = false;
+        if (currentInspectedObject != null)
+        {
+            currentInspectedObject.transform.SetParent(lastParent);
+            currentInspectedObject.transform.localScale = originalScale;
+            currentInspectedObject.transform.localPosition = originalPosition;
+            currentInspectedObject.transform.localRotation = originalRotation;
+            currentInspectedObject.isBeingInspected = false;
+        }
+
+        CloseCurrentDocument();
+    }
+
+    private void CloseCurrentDocument()
+    {
+        if (currentDocumentDisplay != null)
+        {
+            Destroy(currentDocumentDisplay.gameObject);
+            currentDocumentDisplay = null;
+        }
     }
 }

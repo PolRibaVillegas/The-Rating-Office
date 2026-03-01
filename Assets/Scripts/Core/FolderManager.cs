@@ -106,11 +106,14 @@ public class FolderManager : MonoBehaviour
             // Instantiate Document
             if (_documentPrefab != null)
             {
-                GameObject docGO = Instantiate(_documentPrefab, canvas);
-                SetupItem(docGO, _maxDocumentSize);
-                docGO.GetComponent<Document>().Initialize(gameData);
-                docGO.SetActive(false);
-                CurrentFolder.AddDocumentation(docGO);
+                foreach (DocumentDataSO documentData in gameData.documents)
+                {
+                    GameObject docGO = Instantiate(_documentPrefab, canvas);
+                    SetupItem(docGO, _maxDocumentSize);
+                    docGO.GetComponent<Document>().Initialize(documentData, gameData);
+                    docGO.SetActive(false);
+                    CurrentFolder.AddDocumentation(docGO);
+                }
             }
         }
     }

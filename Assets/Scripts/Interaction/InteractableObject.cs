@@ -16,6 +16,8 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
     private float _lastClickTime;
     private const float DOUBLE_CLICK_TIME = 0.3f;
 
+    private bool _isBlocked = false;
+    
     public virtual void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
@@ -28,6 +30,25 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
         isContained = contained;
         if (!contained)
             OnContainedClicked = null;
+    }
+    
+    public void DisableInteraction()
+    {
+        _canvasGroup.blocksRaycasts = false; 
+        _canvasGroup.interactable = false;
+        _isBlocked = true;
+    }
+    
+    public void AbleInteraction()
+    {
+        _canvasGroup.blocksRaycasts = true;
+        _canvasGroup.interactable = true;
+        _isBlocked = false;
+    }
+    
+    public bool IsBlocked()
+    {
+        return _isBlocked;
     }
     
     public void OnPointerClick(PointerEventData eventData)

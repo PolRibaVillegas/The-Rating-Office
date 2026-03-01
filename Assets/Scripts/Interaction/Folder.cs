@@ -26,6 +26,7 @@ public class Folder : InteractableObject, IDropHandler
 
     [SerializeField] public GameDataSO gameData;
     [SerializeField] private bool _isApproved;
+    private bool _isRatted;
     
     public override void Awake()
     {
@@ -153,10 +154,14 @@ public class Folder : InteractableObject, IDropHandler
 
         if (dropped.TryGetComponent<Stamp>(out var stamp) && !_isOpen && _hasBeenOpened)
         {
+            _isRatted = true;
             _isApproved = stamp.isApproved;
             stampInk.sprite = stamp.inkSprite;
             stampInk.SetNativeSize();
             stampInk.enabled = true;
         }
     }
+    
+    public bool IsRatted() => _isRatted;
+    public bool IsApproved() => _isApproved;
 }

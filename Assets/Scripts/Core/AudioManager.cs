@@ -27,7 +27,7 @@ public class AudioManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.SwitchLamp += () => PlaySoundEffect(switchLamp);
+        GameEvents.SwitchLamp += (isOn) => PlaySoundEffect(switchLamp);
         //GameEvents.OnKeyboard += () => PlaySoundEffect(keyboard);
         GameEvents.OnFolderOpened += () => PlaySoundEffect(openFolder);
         GameEvents.OnFolderClosed += () => PlaySoundEffect(closeFolder);
@@ -41,7 +41,7 @@ public class AudioManager : MonoBehaviour
 
     private void OnDisable()
     {
-        GameEvents.SwitchLamp -= () => PlaySoundEffect(switchLamp);
+        GameEvents.SwitchLamp -= (isOn) => PlaySoundEffect(switchLamp);
         //GameEvents.OnKeyboard -= () => PlaySoundEffect(keyboard);
         GameEvents.OnFolderOpened -= () => PlaySoundEffect(openFolder);
         GameEvents.OnFolderClosed -= () => PlaySoundEffect(closeFolder);

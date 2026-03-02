@@ -20,7 +20,7 @@ public static class GameEvents
 
     public static Action OnFolderDropped;
     
-    public static Action SwitchLamp;
+    public static Action<bool> SwitchLamp;
     public static Action<bool> OnTimeFinish;
     public static Action OnNextScene;
 

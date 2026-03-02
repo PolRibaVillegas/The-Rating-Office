@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/AnimationScenes/AscendedAnimation.unity
     guid: 2d057f55b3e3ab14b9c20fc0a23b71c0
+  - enabled: 1
+    path: Assets/Scenes/Contract.unity
+    guid: efb8f3ad9e29f0b41a0b5b724828920f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

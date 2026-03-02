@@ -14,7 +14,7 @@ public class FolderManager : MonoBehaviour
     [SerializeField] private GameObject _photoPrefab;
 
     [Header("UI Limits")]
-    [SerializeField] private Vector2 _maxDocumentSize = new (250f, 500f);
+    [SerializeField] private Vector2 _maxDocumentSize = new (180f, 500f);
     [SerializeField] private Vector2 _maxPhotoSize = new (300f, 300f);
     
     [Header("Folder Configuration")]

@@ -1,12 +1,14 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     private Canvas _canvas;
     protected RectTransform _rectTransform;
     private CanvasGroup _canvasGroup;
+    private Image _image;
     public event Action OnContainedClicked;
     public bool isContained { get; private set; }
     public bool isBeingInspected { get; set; }
@@ -23,6 +25,8 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
         _rectTransform = GetComponent<RectTransform>();
         _canvas = GetComponentInParent<Canvas>();
         _canvasGroup = GetComponent<CanvasGroup>();
+        _image = GetComponent<Image>();
+        _image.alphaHitTestMinimumThreshold = 0.1f;
     }
 
     public void SetContained(bool contained)
@@ -51,7 +55,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
         return _isBlocked;
     }
     
-    public void OnPointerClick(PointerEventData eventData)
+    public virtual void OnPointerClick(PointerEventData eventData)
     {
         // Doble Click Detection
         float timeSinceLastClick = Time.time - _lastClickTime;
@@ -74,7 +78,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
     }
 
-    public void OnBeginDrag(PointerEventData eventData)
+    public virtual void OnBeginDrag(PointerEventData eventData)
     {
         if (isBeingInspected) return;
         if (isContained)
@@ -87,7 +91,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
             transform.SetAsLastSibling();
     }
 
-    public void OnDrag(PointerEventData eventData)
+    public virtual void OnDrag(PointerEventData eventData)
     {
         if (isBeingInspected) return;
         _rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;

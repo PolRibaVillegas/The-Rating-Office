@@ -70,17 +70,32 @@ public class AudioManager : MonoBehaviour
     
     public void PlayBackgroundMusic()
     {
+        if (mainSource == null || backgroundMusic == null)
+        {
+            return;
+        }
+        
         mainSource.clip = backgroundMusic;
         mainSource.Play();
     }
     
     public void StopBackgroundMusic()
     {
+        if (mainSource == null)
+        {
+            return;
+        }
+        
         mainSource.Stop();
     }
 
     private void PlaySoundEffect(AudioClip soundEffect)
     {
+        if (effectSource == null || soundEffect == null)
+        {
+            return;
+        }
+        
         effectSource.clip = soundEffect;
         effectSource.Play();
     }

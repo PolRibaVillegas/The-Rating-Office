@@ -17,12 +17,12 @@ public class Stamp : InteractableObject
 
     private void OnEnable()
     {
-        GameEvents.SwitchLamp += (isOn) => SwitchSprite(isOn);
+        GameEvents.SwitchLamp += SwitchSprite;
     }
 
     private void OnDisable()
     {
-        GameEvents.SwitchLamp -= (isOn) => SwitchSprite(isOn);
+        GameEvents.SwitchLamp -= SwitchSprite;
     }
     
     public override void Awake()

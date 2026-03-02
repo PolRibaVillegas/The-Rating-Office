@@ -10,12 +10,12 @@ public class LampLight : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.SwitchLamp += (isOn) => SwitchLamp(isOn);
+        GameEvents.SwitchLamp += SwitchLamp;
     }
 
     private void OnDisable()
     {
-        GameEvents.SwitchLamp -= (isOn) => SwitchLamp(isOn);
+        GameEvents.SwitchLamp -= SwitchLamp;
     }
 
     private void Awake()

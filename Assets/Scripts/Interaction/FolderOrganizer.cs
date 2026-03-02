@@ -9,12 +9,12 @@ public class FolderOrganizer : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.SwitchLamp += (isOn) => SwitchSprite(isOn);
+        GameEvents.SwitchLamp += SwitchSprite;
     }
 
     private void OnDisable()
     {
-        GameEvents.SwitchLamp -= (isOn) => SwitchSprite(isOn);
+        GameEvents.SwitchLamp -= SwitchSprite;
     }
 
     private void Awake()

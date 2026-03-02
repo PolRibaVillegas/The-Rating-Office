@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Knit-It
-  companyName: Company
+  companyName: Group 9 games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: e6fcef5f22c79c04a8fd1ff421e64423, type: 2}
+  - {fileID: 11400000, guid: d77eefbf432672b4cb45a2a70dc4c4f5, type: 2}
   photoSprites:
-  - {fileID: 0}
   - {fileID: 21300000, guid: 8e6e20925dd02b04bbfcf7d4a9da220c, type: 3}
   - {fileID: 21300000, guid: ebb51fc61d8d4294b98f1caa7edea61f, type: 3}
+  - {fileID: 21300000, guid: efafc608adf11e9429b5c97775dede1d, type: 3}

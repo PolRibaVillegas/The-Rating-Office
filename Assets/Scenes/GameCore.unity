@@ -489,7 +489,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 563.6044, y: -233.0997}
+  m_AnchoredPosition: {x: 592, y: -202}
   m_SizeDelta: {x: 200, y: 270}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &645215325
@@ -606,7 +606,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d99d27d3c56802944a9a58f2df788248, type: 2}
     - {fileID: 11400000, guid: b1f1bfbc14c5abe4ab4e79dd8235164d, type: 2}
     - {fileID: 11400000, guid: 6b7ac158062a1e440b74d8cccdb4b5ce, type: 2}
-    - {fileID: 11400000, guid: 806a7690e559a8640ad752d69a647d4d, type: 2}
+    - {fileID: 11400000, guid: fcc372cc98b9c2445a61872844d36daf, type: 2}
     - {fileID: 11400000, guid: a366d29f7dc5f2945b55bde2142c708e, type: 2}
   - dayName: 
     games:
@@ -623,7 +623,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f4da463921e0fa0429bb3e3c106aa88d, type: 2}
     - {fileID: 11400000, guid: d5c8b9fbb25c7c44db45cb3105759bbd, type: 2}
     - {fileID: 11400000, guid: d91364e15d033f84eb3bfbb8575af539, type: 2}
-    - {fileID: 11400000, guid: 5df1e36c4bd3a124c8ef45db1c8b7cc1, type: 2}
+    - {fileID: 11400000, guid: ab300044e166a514baed17f051dc2f79, type: 2}
   - dayName: 
     games:
     - {fileID: 11400000, guid: 10b12033b286d784897bd612af359b2a, type: 2}
@@ -880,7 +880,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 563.6044, y: 73.85047}
+  m_AnchoredPosition: {x: 592, y: 104.95017}
   m_SizeDelta: {x: 200, y: 270}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1066143762
@@ -2211,7 +2211,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -748.63556, y: -185.14642}
+  m_AnchoredPosition: {x: -785, y: -185.14642}
   m_SizeDelta: {x: 410, y: 590.0773}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142016469

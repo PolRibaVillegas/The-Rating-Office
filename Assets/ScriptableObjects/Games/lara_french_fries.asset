@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Lara's Freanch Fies
-  companyName: 
+  companyName: Mr.Chicken Games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: f8a52fd04f3f9ee44a632ced7aec32a2, type: 2}
+  - {fileID: 11400000, guid: d3f1db66983c854469accdcaa9a90a99, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: a17041ed06cbc3e40af70a992d70a801, type: 3}
   - {fileID: 21300000, guid: ed27ad0e6dd9e564b8ce6fce6b80da6d, type: 3}
-  - {fileID: 0}

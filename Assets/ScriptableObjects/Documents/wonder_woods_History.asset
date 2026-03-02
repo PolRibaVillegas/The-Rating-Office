@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
   title: Wonder Woods History
   pages:
-  - ' however, to do so, they must venture into the forest to uncover its secrets
-    and complete quests in order to obtain all the resources needed for home decoration.
-    Throughout their exploration, they will encounter various characters from the
-    village (the Merchant, the Mayor, the Herbalist...), with whom they can solve
-    puzzles and interact within the world of Wonder Woods."'
+  - Wonder Woods combines exploration, customization, and puzzle-solving in an open
+    world. Players can modify their surroundings and customize their characters using
+    a customization panel where the character is displayed for the player to visualize.
+    They can change everything from physical features such as skin tone or marks
+    to all kinds of clothing and accessories, including underwear. Players can also
+    take part in cooperative missions that include puzzles. These missions grant
+    rewards such as gold and exclusive decorative items. Additionally, players can
+    interact with each other, exchange items, and collaborate on challenges. The
+    customization options and mission system encourage social interaction and cooperation
+    among players.

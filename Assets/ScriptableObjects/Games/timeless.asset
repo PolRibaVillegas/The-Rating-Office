@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: timeless
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
-  gameTitle: 'Timeless Shadow '
-  companyName: Company
+  gameTitle: Timeless Shadow
+  companyName: Chair Studio
   documents:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 90a89a6a2729945499d2bdb60ad46fd8, type: 2}
   - {fileID: 0}
   photoSprites:
   - {fileID: 21300000, guid: 8ac5706ad001c994fbc03609925d9acc, type: 3}

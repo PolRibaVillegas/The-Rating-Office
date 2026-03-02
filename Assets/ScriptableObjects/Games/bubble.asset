@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Bubble
-  companyName: Company
+  companyName: Anon
   documents:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 9e84f540c5fbfbe479cd26cea5732362, type: 2}
   - {fileID: 0}
   photoSprites:
-  - {fileID: 0}
+  - {fileID: 21300000, guid: de1a7361cb736434185d25e5457e881f, type: 3}
   - {fileID: 21300000, guid: d9874ecff5dea7d47b4ffed0d3e83f6d, type: 3}
   - {fileID: 21300000, guid: 0b767b1e5c5379b4c88e2bf743862017, type: 3}

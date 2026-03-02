@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Oniris
-  companyName: Company
+  companyName: Yuyu Games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: a78cacb2a5534244b9b5b369bd1629c2, type: 2}
+  - {fileID: 11400000, guid: 18758b76916ce3047a86568abcff8554, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: ac976404e2f626848b98c54570e58049, type: 3}
   - {fileID: 21300000, guid: c061aeb963551ae44aefed7c9db52612, type: 3}

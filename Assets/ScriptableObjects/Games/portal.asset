@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Portal
-  companyName: Company
+  companyName: Valvulas Co.
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 8331eac8b2c304248bab688060178917, type: 2}
+  - {fileID: 11400000, guid: 6bfa9bce3a900a044928a5fb139fba43, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: f71d23123dfda5a4a8d868d80568e512, type: 3}
   - {fileID: 21300000, guid: dfd5fdd88ab5f2b4a8cdb92f9b770dce, type: 3}

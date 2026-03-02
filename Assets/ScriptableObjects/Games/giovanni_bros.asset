@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Giovanni Bros
-  companyName: Company
+  companyName: NoEntiendo
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: ae9a8af7cbbd32f4387f06481a44fd17, type: 2}
+  - {fileID: 11400000, guid: dc2d1dca735a4fb46901fc32ab77597a, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: d608baf89f6bc6049bf8d2080e6ec13b, type: 3}
   - {fileID: 21300000, guid: dc34d6d7a2fc18a45b116ca16af9e49f, type: 3}
-  - {fileID: 0}

@@ -16,9 +16,9 @@ MonoBehaviour:
   gameTitle: Perfect Red
   companyName: Granade Studio
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 63f4375248367a64fa8a6e5c4526264a, type: 2}
+  - {fileID: 11400000, guid: c62efa34a154d4042b612fe1ab89a58b, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 0897eb90a30d9e942b6254b3a41dcd58, type: 3}
   - {fileID: 21300000, guid: 23046c39b29bfaf409bc4aeb7cec46c1, type: 3}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 6a7ce79c918ceda4bb8e97ee4122e84a, type: 3}

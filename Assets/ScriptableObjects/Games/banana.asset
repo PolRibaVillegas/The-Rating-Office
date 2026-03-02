@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: The Ultimate Banana
-  companyName: Company
+  companyName: ASKD Games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 9ae71cdceb9208a419ebc76752ac8c6e, type: 2}
+  - {fileID: 11400000, guid: 65f8ab9e13d3d5546bad6006ce985593, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 7ce2ad11aa14a4f47b23d7ebf2972259, type: 3}
   - {fileID: 21300000, guid: 71198f50a9b56a9488faa232882606e5, type: 3}

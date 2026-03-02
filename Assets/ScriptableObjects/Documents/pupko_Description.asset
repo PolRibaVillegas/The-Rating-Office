@@ -15,8 +15,8 @@ MonoBehaviour:
   title: Pupko Description
   pages:
   - Pupko is a 2D game where you play as a small orange octopus. Using cannons, you
-    must stop waves of pirate ships controlled by your enemy, the Kraken.\nThe game
+    must stop waves of pirate ships controlled by your enemy, the Kraken. The game
     is divided into three lanes, where ships appear with math challenges. The player
-    must solve them by placing colored spheres from the left side into the cannons.\nThe
-    game is a tower defense style, where managing resources and quick thinking are
-    important for achieving a high score.
+    must solve them by placing colored spheres from the left side into the cannons.
+    The game is a tower defense style, where managing resources and quick thinking
+    are important for achieving a high score.

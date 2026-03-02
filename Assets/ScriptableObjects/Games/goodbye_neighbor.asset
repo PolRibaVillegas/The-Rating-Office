@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Goodbye Neighbor
-  companyName: Company
+  companyName: nonAthletic pixels
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 80e250a2ff9d1a94fa3f74466bb63d3e, type: 2}
+  - {fileID: 11400000, guid: cde4dcef024d881469a3699bd5eff6a4, type: 2}
   photoSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 8da5a38b347a47d4f927672d99eb43d7, type: 3}
+  - {fileID: 21300000, guid: bb6bb8f1982940842acb3ce3ee4d98b2, type: 3}

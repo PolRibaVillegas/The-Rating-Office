@@ -10,15 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f55b7abe800a02647aa50c789a8c3c1d, type: 3}
-  m_Name: duckey_world
+  m_Name: ducky_world
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
-  gameTitle: Duckey World
-  companyName: Company
+  gameTitle: Ducky World
+  companyName: Animal World
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 2f6943c326efe894f9b29736e1f60241, type: 2}
+  - {fileID: 11400000, guid: 1fd84c48789aab74c817f96520c28ca6, type: 2}
   photoSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: a93f61ec5284fa94f92eb1a0a9caf114, type: 3}
+  - {fileID: 21300000, guid: 4230e8686f135e047a2f31c14db312d6, type: 3}

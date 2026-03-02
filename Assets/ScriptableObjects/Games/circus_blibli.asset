@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Circus Bli Bli
-  companyName: Company
+  companyName: Lingan Games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: f9cafdf9bfa2e4c459179f0ffa6738fe, type: 2}
+  - {fileID: 11400000, guid: 435fc38acb07e034ba98f2d05cd5ff35, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: ecdadd2afd014c642aad015655f81a36, type: 3}
   - {fileID: 21300000, guid: d04178a0b1d382e4b851e84535ff2916, type: 3}
   - {fileID: 21300000, guid: 6e47daa2e1f3e064cba041a182a7f6f7, type: 3}
+  - {fileID: 21300000, guid: a3ef63dece0057f47a8ad54d0b823d64, type: 3}

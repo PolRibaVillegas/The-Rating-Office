@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Mariano's Tales
-  companyName: Company
+  companyName: NoEntiendo
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 2cfd0580c87b9c446a44865a62e3679d, type: 2}
+  - {fileID: 11400000, guid: 2cea247b7b73c954db5ff3a71f05e2d5, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 07b5882e37f28914abf288a4b1ceafc3, type: 3}
   - {fileID: 21300000, guid: 122e4e5607ad5da4eb53646daff1b3c6, type: 3}
-  - {fileID: 0}

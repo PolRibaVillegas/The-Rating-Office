@@ -108,6 +108,8 @@ public class FolderManager : MonoBehaviour
             {
                 foreach (DocumentDataSO documentData in gameData.documents)
                 {
+                    if(documentData == null) continue;
+                    
                     GameObject docGO = Instantiate(_documentPrefab, canvas);
                     SetupItem(docGO, _maxDocumentSize);
                     docGO.GetComponent<Document>().Initialize(documentData, gameData);

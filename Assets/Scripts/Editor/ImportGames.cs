@@ -61,26 +61,36 @@ public class ImportGames
             game.isCensored = data[1] == "1";
             game.gameTitle = data[3];
             game.companyName = data[4];
-            game.photoSprites = new [] {
-                LoadSprite(data[2] + "_01"),
-                LoadSprite(data[2] + "_02"),
-                LoadSprite(data[2] + "_03")
-            };
 
-            DocumentDataSO description = ScriptableObject.CreateInstance<DocumentDataSO>();
-            description.title = game.gameTitle + " Description";
-            description.pages = DivideContentIntoPages(data[5]);
-
-            DocumentDataSO history = ScriptableObject.CreateInstance<DocumentDataSO>();
-            history.title = game.gameTitle + " History";
-            history.pages = DivideContentIntoPages(data[6]);
+            int n = int.Parse(data[7]);
             
-            game.documents = new [] { description, history };
+            game.photoSprites = new Sprite[n];
+            
+            for (int j = 0; j < n; j++)
+            {
+                game.photoSprites[j] = LoadSprite(data[2] + "_0" + (j + 1));
+            }
+            
+            game.documents = new DocumentDataSO[2];
+            
+            if (data[5] != "")
+            {
+                DocumentDataSO description = ScriptableObject.CreateInstance<DocumentDataSO>();
+                description.title = game.gameTitle + " Description";
+                description.pages = DivideContentIntoPages(data[5]);
+                game.documents[0] = description;
+                AssetDatabase.CreateAsset(description, documentsPath + "/" + data[2] + "_Description.asset");
+            }
 
+            if (data[6] != "")
+            {
+                DocumentDataSO history = ScriptableObject.CreateInstance<DocumentDataSO>();
+                history.title = game.gameTitle + " History";
+                history.pages = DivideContentIntoPages(data[6]);
+                game.documents[1] = history;
+                AssetDatabase.CreateAsset(history, documentsPath + "/" + data[2] + "_History.asset");
+            }
             AssetDatabase.CreateAsset(game, gamesPath + "/" + data[2] + ".asset");
-            AssetDatabase.CreateAsset(description, documentsPath + "/" + data[2] + "_Description.asset");
-            AssetDatabase.CreateAsset(history, documentsPath + "/" + data[2] + "_History.asset");
-            
             gm.AddGame(int.Parse(data[0]), game);
         }
 

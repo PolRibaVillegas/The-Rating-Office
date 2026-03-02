@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 1
   gameTitle: Puppet Forest
-  companyName: Company
+  companyName: Green bean co.
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: f67dfe4707ded4e4b93829685cc1a02e, type: 2}
+  - {fileID: 11400000, guid: a1f12724bf5db474a87c2ac4b3e8b15d, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 28b0fd81b5b6f39438b5c03db89a75e5, type: 3}
   - {fileID: 21300000, guid: aad7229520a9e604aa14a00e9e5c2e49, type: 3}

@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Wonder Woods
-  companyName: Company
+  companyName: Interactive Penguin
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b9ea9260e06a217409f0e05abe5b0494, type: 2}
+  - {fileID: 11400000, guid: f7622c1cbc8da8e438fde432d3e3ea20, type: 2}
   photoSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: baa6ad99491d6784bb0c17db996383bc, type: 3}
+  - {fileID: 21300000, guid: 2e05b741da816b6489694f2a228679f4, type: 3}

@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Octocook
-  companyName: Company
+  companyName: POL Nugget games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 2a71178a3b2445a4e8acab8d7bf331fb, type: 2}
+  - {fileID: 11400000, guid: 267a096a2f3bf0f4b9cba8affa6d0277, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 04adcddcdf5f5684fa35904fdca75c95, type: 3}
   - {fileID: 21300000, guid: 1b00851ada6ed4b47ab150a20635a5c9, type: 3}
-  - {fileID: 0}

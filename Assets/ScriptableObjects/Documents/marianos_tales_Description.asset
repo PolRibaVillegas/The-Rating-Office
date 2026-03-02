@@ -14,17 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
   title: Mariano's Tales Description
   pages:
-  - "Tradujase al idioma que el lector desee en el momento de su lectura \\nHar\xE9
+  - "Tradujase al idioma que el lector desee en el momento de su lectura  Har\xE9
     todo lo que pueda y un poco m\xE1s de lo que pueda si es que eso es posible,
     y har\xE9 todo lo posible e incluso lo imposible si tambi\xE9n lo imposible es
-    posible, para explicar este juego.\\nHay que fabricar m\xE1quinas que nos permitan
+    posible, para explicar este juego. Hay que fabricar m\xE1quinas que nos permitan
     seguir fabricando m\xE1quinas, porque lo que no va a hacer nunca la m\xE1quina
     es fabricar m\xE1quinas y en consecuencia subiremos, ETA es una gran naci\xF3n,
-    y recibiremos nuestra merecida recompensa.\\nLos chuches, nos suben hasta el
-    IVA de los chuches\\nPorque al final del dia un vaso es un vaso y un plato es
-    un plato y lo m\xE1s importante que se puede hacer por vosotros es lo que vosotros
-    pod\xE1is hacer por vosotros\\nIt\xB4s very difficult todo esto, espero que todo
-    haya quedado claro. \\nPD: Todo lo que se refiere a m\xED y que figura all\xED
-    y a los compa\xF1eros de equipo que figuran ah\xED, no es cierto, salvo alguna
-    cosa que"
-  - ' han publicado los medios'
+    y recibiremos nuestra merecida recompensa. Los chuches, nos suben hasta el IVA
+    de los chuches Porque al final del dia un vaso es un vaso y un plato es un plato
+    y lo m\xE1s importante que se puede hacer por vosotros es lo que vosotros pod\xE1is
+    hacer por vosotros It\xB4s very difficult todo esto, espero que todo haya quedado
+    claro.  PD: Todo lo que se refiere a m\xED y que figura all\xED y a los compa\xF1eros
+    de equipo que figuran ah\xED, no es cierto, salvo alguna cosa que han p"
+  - ublicado los medios

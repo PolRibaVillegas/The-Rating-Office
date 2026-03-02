@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 84148ef1314cb894688b90d89d1771e8, type: 3}
-  m_Name: duckey_world_Description
+  m_Name: ducky_world_Description
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
-  title: Duckey World Description
+  title: Ducky World Description
   pages:
   - 'Mother Duck has an important mission: to help her ducklings cross the river
     so they can reach the other side safe and sound, where a secure home and plenty

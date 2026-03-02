@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
   title: Lara's Freanch Fies History
   pages:
-  - ' A 2D simulation and management game, where the player controls Lara as she
-    runs and grows her french fry restaurant.'
+  - A 2D simulation and management game, where the player controls Lara as she runs
+    and grows her french fry restaurant.

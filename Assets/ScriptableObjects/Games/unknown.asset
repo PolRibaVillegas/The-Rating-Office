@@ -10,15 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f55b7abe800a02647aa50c789a8c3c1d, type: 3}
-  m_Name: 'unknown '
+  m_Name: unknown
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: -- ..- . .-. - . / .- .-.. / --. --- -... .. . .-. -. ---
-  companyName: Unknown
+  companyName: Anon
   documents:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 4abcec36fa5f6e242afc03ef6dc9a6c2, type: 2}
   - {fileID: 0}
   photoSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: e1fc8e71c1fb7184abac49739f87d5cc, type: 3}

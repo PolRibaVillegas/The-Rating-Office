@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
   gameTitle: Drifting Madness
-  companyName: Company
+  companyName: ASKD Games
   documents:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b160f0a74ca8b1541b6a1e92c2264243, type: 2}
+  - {fileID: 11400000, guid: c7b613bfb938a574a8b15f9aa0fb1c32, type: 2}
   photoSprites:
   - {fileID: 21300000, guid: 40f836816bb14944ea04ac3bf94cbfa3, type: 3}
   - {fileID: 21300000, guid: 9a44a52396ecdf7408ef9336f30c4b48, type: 3}

@@ -14,17 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
   title: The Ultimate Banana Description
   pages:
-  - Joe is a guy from Barcelona who one morning leaves home to buy breakfast. While
+  - 'Joe is a guy from Barcelona who one morning leaves home to buy breakfast. While
     walking, he accidentally bumps into a strange-looking man, someone who seems
     out of place. Before disappearing, the stranger whispers that he has just made
-    the biggest mistake of his life and that he will be cursed forever. Joe doesn't
-    take these words seriously and continues on his way, unaware of the warning.\nShortly
-    after, he slips on a banana peel and begins sliding endlessly, unable to stop.
-    As time passes, he realizes the curse is real and that he must find the man who
-    cursed him in order to break it. To do so, he follows a trail of curses this
-    man has left on other people throughout the city. While exploring Barcelona by
-    sliding through streets and squares, he slowly learns to use his curse to his
-    advantage. His adventure leads him to discover that the man who cursed him is
-    part of a regime that oppresses the
-  - ' citizens, and that by trying to break his own curse, he will also help free
-    the entire city.'
+    the biggest mistake of his life and that he will be cursed forever. Joe doesn''t
+    take these words seriously and continues on his way, unaware of the warning.
+    Shortly after, he slips on a banana peel and begins sliding endlessly, unable
+    to stop. As time passes, he realizes the curse is real and that he must find
+    the man who cursed him in order to break it. To do so, he follows a trail of
+    curses this man has left on other people throughout the city. While exploring
+    Barcelona by sliding through streets and squares, he slowly learns to use his
+    curse to his advantage. His adventure leads him to discover that the man who
+    cursed him is part of a regime that oppresses the '
+  - citizens, and that by trying to break his own curse, he will also help free the
+    entire city.

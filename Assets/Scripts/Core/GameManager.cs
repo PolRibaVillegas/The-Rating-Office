@@ -9,7 +9,6 @@ using System;
 [System.Serializable]
 public class DayData
 {
-    public string dayName;
     public List<GameDataSO> games;
 }
 
@@ -37,7 +36,7 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(this.gameObject);
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -147,8 +146,5 @@ public class GameManager : MonoBehaviour
         _timeFinished = false;
         _gamesWellRated = new List<bool>();
         _todayGames = new List<GameDataSO>();
-        ClearDays();
-        
-        //TODO : May games need to be added again
     }
 }

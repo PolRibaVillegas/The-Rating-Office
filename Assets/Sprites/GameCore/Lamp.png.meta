@@ -91,7 +91,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -161,12 +161,12 @@ TextureImporter:
       name: Lamp_0
       rect:
         serializedVersion: 2
-        x: 2081
-        y: 1897
-        width: 6
-        height: 10
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -183,12 +183,12 @@ TextureImporter:
       name: Lamp_1
       rect:
         serializedVersion: 2
-        x: 2180
+        x: 1680
         y: 741
-        width: 1199
-        height: 1161
+        width: 1
+        height: 429
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -205,12 +205,12 @@ TextureImporter:
       name: Lamp_2
       rect:
         serializedVersion: 2
-        x: 2496
-        y: 1893
-        width: 13
-        height: 11
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -227,12 +227,12 @@ TextureImporter:
       name: Lamp_3
       rect:
         serializedVersion: 2
-        x: 2142
-        y: 1559
-        width: 20
-        height: 8
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,12 +249,12 @@ TextureImporter:
       name: Lamp_4
       rect:
         serializedVersion: 2
-        x: 3353
-        y: 1532
-        width: 6
-        height: 6
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -271,12 +271,12 @@ TextureImporter:
       name: Lamp_5
       rect:
         serializedVersion: 2
-        x: 3333
-        y: 1400
-        width: 13
-        height: 30
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -293,12 +293,12 @@ TextureImporter:
       name: Lamp_6
       rect:
         serializedVersion: 2
-        x: 3335
-        y: 1357
-        width: 11
-        height: 12
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -315,12 +315,12 @@ TextureImporter:
       name: Lamp_7
       rect:
         serializedVersion: 2
-        x: 3342
-        y: 1354
-        width: 13
-        height: 38
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -337,12 +337,12 @@ TextureImporter:
       name: Lamp_8
       rect:
         serializedVersion: 2
-        x: 3338
-        y: 1323
-        width: 25
-        height: 23
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -359,12 +359,12 @@ TextureImporter:
       name: Lamp_9
       rect:
         serializedVersion: 2
-        x: 3341
-        y: 1331
-        width: 9
-        height: 10
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -381,12 +381,12 @@ TextureImporter:
       name: Lamp_10
       rect:
         serializedVersion: 2
-        x: 3348
-        y: 1323
-        width: 10
-        height: 13
+        x: 1680
+        y: 1169
+        width: 1
+        height: 1
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -403,12 +403,12 @@ TextureImporter:
       name: Lamp_11
       rect:
         serializedVersion: 2
-        x: 2147
+        x: 1680
         y: 1088
-        width: 52
+        width: 1
         height: 25
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -422,15 +422,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lamp_12
+      name: Lamp_01
       rect:
         serializedVersion: 2
-        x: 3358
-        y: 801
-        width: 11
-        height: 20
+        x: 0
+        y: 0
+        width: 457
+        height: 544
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -444,67 +444,23 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lamp_13
+      name: Lamp_02
       rect:
         serializedVersion: 2
-        x: 3191
-        y: 727
-        width: 11
-        height: 10
+        x: 534
+        y: 491
+        width: 1147
+        height: 679
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7b8eaf57bc45292b0800000000000000
-      internalID: -5579303755524151113
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Lamp_14
-      rect:
-        serializedVersion: 2
-        x: 3276
-        y: 737
-        width: 13
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4849e5362677a20b0800000000000000
-      internalID: -5752654309554744188
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Lamp_15
-      rect:
-        serializedVersion: 2
-        x: 3338
-        y: 732
-        width: 12
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6e7ad80e1046d82c0800000000000000
-      internalID: -4427772899410204698
+      spriteID: bf1c20efcc633564aaa0c2bee5a03506
+      internalID: 1834026375
       vertices: []
       indices: 
       edges: []
@@ -524,10 +480,11 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Lamp_0: -3535221090349844623
+      Lamp_01: -6316268427000797000
+      Lamp_02: 1834026375
       Lamp_1: 8197276694922559856
       Lamp_10: 6703828839870268358
       Lamp_11: 1693783339181742874
-      Lamp_12: -6316268427000797000
       Lamp_13: -5579303755524151113
       Lamp_14: -5752654309554744188
       Lamp_15: -4427772899410204698

@@ -317,42 +317,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!1 &227849983
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 227849984}
-  m_Layer: 0
-  m_Name: SceneManagers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &227849984
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227849983}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.47162, y: 0.52422, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1157364200}
-  - {fileID: 704594731}
-  - {fileID: 299762519}
-  - {fileID: 1505296000}
-  - {fileID: 1679134976}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &299762517
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,11 +360,11 @@ Transform:
   m_GameObject: {fileID: 299762517}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.78142995, y: -0.9428, z: 0}
+  m_LocalPosition: {x: -0.69019, y: -0.41858, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 227849984}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &418453027
 GameObject:
@@ -582,11 +546,11 @@ Transform:
   m_GameObject: {fileID: 704594730}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.47162, y: -0.52422, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 227849984}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &704594733
 MonoBehaviour:
@@ -603,11 +567,7 @@ MonoBehaviour:
   _days:
   - dayName: 
     games:
-    - {fileID: 11400000, guid: d99d27d3c56802944a9a58f2df788248, type: 2}
     - {fileID: 11400000, guid: b1f1bfbc14c5abe4ab4e79dd8235164d, type: 2}
-    - {fileID: 11400000, guid: 6b7ac158062a1e440b74d8cccdb4b5ce, type: 2}
-    - {fileID: 11400000, guid: fcc372cc98b9c2445a61872844d36daf, type: 2}
-    - {fileID: 11400000, guid: a366d29f7dc5f2945b55bde2142c708e, type: 2}
   - dayName: 
     games:
     - {fileID: 11400000, guid: 75194742407f6aa46895c08c36478eab, type: 2}
@@ -1260,11 +1220,11 @@ Transform:
   m_GameObject: {fileID: 1157364196}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.47162, y: -0.52422, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 227849984}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1338179470
 GameObject:
@@ -1493,11 +1453,11 @@ Transform:
   m_GameObject: {fileID: 1505295998}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.47162, y: -0.52422, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 227849984}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1540379376
 GameObject:
@@ -1701,11 +1661,11 @@ RectTransform:
   m_LocalScale: {x: 0.012422601, y: 0.012422601, z: 0.012422601}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 227849984}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 1.47162, y: -0.52422}
+  m_AnchoredPosition: {x: -116.9915, y: 41.674675}
   m_SizeDelta: {x: 1431.0835, y: 804.98444}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1679134977
@@ -2275,5 +2235,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 856159765}
   - {fileID: 2090527559}
-  - {fileID: 227849984}
+  - {fileID: 1157364200}
+  - {fileID: 704594731}
+  - {fileID: 299762519}
+  - {fileID: 1505296000}
+  - {fileID: 1679134976}
   - {fileID: 1722513328}

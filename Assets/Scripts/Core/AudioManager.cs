@@ -58,30 +58,28 @@ public class AudioManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            mainSource.clip = backgroundMusic;
-            mainSource.Play();
+            PlayBackgroundMusic();
+            DontDestroyOnLoad(this);
         }
+        else
+        {
+            Destroy(this);
+        }
+    }
+    
+    public void PlayBackgroundMusic()
+    {
+        mainSource.clip = backgroundMusic;
+        mainSource.Play();
+    }
+    
+    public void StopBackgroundMusic()
+    {
+        mainSource.Stop();
     }
 
     private void PlaySoundEffect(AudioClip soundEffect)
     {
-        if (soundEffect == null)
-        {
-            Debug.LogWarning("Sound effect is null.");
-            return;
-        }
-
-        if (effectSource == null)
-        {
-            Debug.LogWarning("EffectSource is null.");
-                if (effectSource == null)
-                {
-                    Debug.LogError("No AudioSource component found on AudioManager.");
-                    effectSource = new AudioSource();
-                    Debug.LogWarning("Audio Source component found on AudioManager.");
-                }
-        }
-        
         effectSource.clip = soundEffect;
         effectSource.Play();
     }

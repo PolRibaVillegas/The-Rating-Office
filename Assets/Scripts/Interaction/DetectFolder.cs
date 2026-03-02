@@ -9,7 +9,7 @@ public class DetectFolder : MonoBehaviour, IDropHandler
 
         if (eventData.pointerDrag.TryGetComponent<Folder>(out var folder) && folder.Equals(FolderManager.Instance.GetCurrentFolder())&& folder.IsRatted())
         {
-            GameEvents.TriggerFolderDropped();
+            GameEvents.OnFolderDropped?.Invoke();
         }
     }
 }

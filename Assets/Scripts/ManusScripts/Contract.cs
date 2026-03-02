@@ -15,7 +15,7 @@ public class Contract : MonoBehaviour, IPointerClickHandler
     public void Start()
     {
         start = false;
-        signature.active = false;
+        signature.SetActive(false);
         _currenTime = 0f;
     }
 

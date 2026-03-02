@@ -8,7 +8,7 @@ public class InteractableObject : MonoBehaviour, IBeginDragHandler, IDragHandler
     private Canvas _canvas;
     protected RectTransform _rectTransform;
     private CanvasGroup _canvasGroup;
-    private Image _image;
+    protected Image _image;
     public event Action OnContainedClicked;
     public bool isContained { get; private set; }
     public bool isBeingInspected { get; set; }

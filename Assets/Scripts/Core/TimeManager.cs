@@ -65,7 +65,7 @@ public class TimeManager : MonoBehaviour
     private void EndDay()
     {
         _timeRunning = false;
-        GameEvents.TriggerTimeFinish(true);
+        GameEvents.OnTimeFinished?.Invoke(true);
     }
 
     private void UpdateClockUI()

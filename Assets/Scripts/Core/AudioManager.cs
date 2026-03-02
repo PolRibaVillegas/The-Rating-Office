@@ -28,11 +28,11 @@ public class AudioManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.SwitchLamp += (isOn) => PlaySoundEffect(switchLamp);
-        //GameEvents.OnKeyboard += () => PlaySoundEffect(keyboard);
+        GameEvents.OnKeyboard += () => PlaySoundEffect(keyboard);
         GameEvents.OnFolderOpened += () => PlaySoundEffect(openFolder);
         GameEvents.OnFolderClosed += () => PlaySoundEffect(closeFolder);
         GameEvents.OnStampPicked += () => PlaySoundEffect(pickStamp);
-        GameEvents.OnStampPlaced += (status) => PlaySoundEffect(placeStamp);
+        GameEvents.OnStampPlaced += () => PlaySoundEffect(placeStamp);
         GameEvents.OnPhotoInspected += () => PlaySoundEffect(pickFiles);
         GameEvents.OnNewspaperInspected += () => PlaySoundEffect(newspaper);
         GameEvents.OnDocumentInspected += () => PlaySoundEffect(pickDocument);
@@ -42,11 +42,11 @@ public class AudioManager : MonoBehaviour
     private void OnDisable()
     {
         GameEvents.SwitchLamp -= (isOn) => PlaySoundEffect(switchLamp);
-        //GameEvents.OnKeyboard -= () => PlaySoundEffect(keyboard);
+        GameEvents.OnKeyboard -= () => PlaySoundEffect(keyboard);
         GameEvents.OnFolderOpened -= () => PlaySoundEffect(openFolder);
         GameEvents.OnFolderClosed -= () => PlaySoundEffect(closeFolder);
         GameEvents.OnStampPicked -= () => PlaySoundEffect(pickStamp);
-        GameEvents.OnStampPlaced -= (status) => PlaySoundEffect(placeStamp);
+        GameEvents.OnStampPlaced -= () => PlaySoundEffect(placeStamp);
         GameEvents.OnPhotoInspected -= () => PlaySoundEffect(pickFiles);
         GameEvents.OnNewspaperInspected -= () => PlaySoundEffect(newspaper);
         GameEvents.OnDocumentInspected -= () => PlaySoundEffect(pickDocument);
@@ -63,7 +63,6 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
-            enabled = false;
             Destroy(gameObject);
         }
     }

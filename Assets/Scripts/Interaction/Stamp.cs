@@ -13,7 +13,6 @@ public class Stamp : InteractableObject
     
     [SerializeField] private Sprite _lampOffSprite;
     [SerializeField] private Sprite _lampOnSprite;
-    private Image _image;
 
     private void OnEnable()
     {
@@ -28,14 +27,18 @@ public class Stamp : InteractableObject
     public override void Awake()
     {
         base.Awake();
-        _image = GetComponent<Image>();
         _originalPosition = _rectTransform.anchoredPosition;
+    }
+
+    public override void OnBeginDrag(PointerEventData eventData)
+    {
+        base.OnBeginDrag(eventData);
+        GameEvents.OnStampPicked?.Invoke();
     }
     
     public override void OnEndDrag(PointerEventData eventData)
     {
         base.OnEndDrag(eventData);
-        GameEvents.TriggerOnStampPlaced(isApproved);
         StartCoroutine(_rectTransform.MoveSmooth(_originalPosition, 0.5f));
     }
     

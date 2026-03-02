@@ -4,12 +4,9 @@ using UnityEngine.UI;
 
 public class Photo : InteractableObject
 {
-    private Image _image;
-
-    public void Initialize(Sprite s)
+    public void Initialize(Sprite sprite)
     {
-        _image = GetComponent<Image>();
-        _image.sprite = s;
+        _image.sprite = sprite;
     }
 
     protected override void OnDoubleClick()
@@ -24,7 +21,7 @@ public class Photo : InteractableObject
     public override void OnEndDrag(PointerEventData eventData)
     {
         base.OnEndDrag(eventData);
-        GameEvents.TriggerObjectDropped();
+        GameEvents.OnObjectDropped?.Invoke();
 
     }
 }

@@ -17,7 +17,6 @@ public class Folder : InteractableObject, IDropHandler
 
     protected override bool bringToFrontOnInteract => false;
     
-    private Image _image;
     [SerializeField] private List<GameObject> _items = new ();
     [SerializeField] private Vector3 _containedItemsPos = new (800, 0, 0);
     private int _itemsToContain;
@@ -31,7 +30,6 @@ public class Folder : InteractableObject, IDropHandler
     public override void Awake()
     {
         base.Awake();
-        _image = GetComponent<Image>();
         _image.sprite = _closedSprite;
         transform.SetAsLastSibling();
         stampInk.enabled = false;
@@ -71,12 +69,12 @@ public class Folder : InteractableObject, IDropHandler
         {
             _hasBeenOpened = true;
             Open();
-            GameEvents.TriggerFolderOpened();
+            GameEvents.OnFolderOpened?.Invoke();
         }
         else
         {
             Close();
-            GameEvents.TriggerFolderClosed();
+            GameEvents.OnFolderClosed?.Invoke();
         }
     }
 
@@ -137,7 +135,7 @@ public class Folder : InteractableObject, IDropHandler
         Vector2 targetPos = initialPos + Random.insideUnitCircle * _spreadRadius;
         StartCoroutine(rt.MoveSmooth(targetPos, _moveDuration));
         
-        GameEvents.TriggerObjectDropped();
+        GameEvents.OnObjectDropped?.Invoke();
     }
     
     public void OnDrop(PointerEventData eventData)
@@ -154,6 +152,7 @@ public class Folder : InteractableObject, IDropHandler
 
         if (dropped.TryGetComponent<Stamp>(out var stamp) && !_isOpen && _hasBeenOpened)
         {
+            GameEvents.OnStampPlaced?.Invoke();
             _isRatted = true;
             _isApproved = stamp.isApproved;
             stampInk.sprite = stamp.inkSprite;

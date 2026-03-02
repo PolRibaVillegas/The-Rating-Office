@@ -26,7 +26,7 @@ public class Document : InteractableObject
     public override void OnEndDrag(PointerEventData eventData)
     {
         base.OnEndDrag(eventData);
-        GameEvents.TriggerObjectDropped();
+        GameEvents.OnObjectDropped?.Invoke();
     }
 }
 

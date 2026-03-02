@@ -47,13 +47,13 @@ public class GameManager : MonoBehaviour
 
     void OnEnable()
     {
-        GameEvents.OnTimeFinish += EndDay;
+        GameEvents.OnTimeFinished += EndDay;
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void OnDisable()
     {
-        GameEvents.OnTimeFinish -= EndDay;
+        GameEvents.OnTimeFinished -= EndDay;
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
     

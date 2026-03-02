@@ -1,6 +1,7 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EndDayController : MonoBehaviour
 {
@@ -58,40 +59,27 @@ public class EndDayController : MonoBehaviour
         GameEvents.OnNextScene -= NextScene;
     }
 
-    //TODO : metode que si apretas un boto es cridi a partir d'un evento.
     public void NextScene()
     {
-	    //DEBUG
-	    Debug.Log("Hola caracola next scene!");
-	    
 	    if (_dayApproved)
 	    {
 		    switch (GameManager.Instance.GetCurrentDay())
 		    {
 			    case 1:
-				    //TODO show animation of the employee ascend to employee of the company
-				    break;
 			    case 2:
-				    //TODO show animation of the employee ascend to manager of the company
-				    break;
 			    case 3:
-				    //TODO show animation of the employee ascend to CEO of the company
+				    SceneManager.LoadScene("AscendedAnimation");
 				    break;
 			    case 4:
-				    //TODO show final animation of the employee ascend to President of The USA
-				    break;
-			    default:
-				    Debug.Log("No more days to start!"); //This is error case, should never happen, but if it does player losses the game
+				    SceneManager.LoadScene("PresidentOfUSA");
 				    break;
 		    }
 	    }
 
 	    if (GameManager.Instance.IsTimeFinished())
-	    {
-		    //TODO show animation of the employee getting fired and then load the game over scene
-	    }
+		    SceneManager.LoadScene("FiredAnimation");
 
-	    //TODO show animation of one random guy getting traumatised by the bad games and then load the fire animation and then load the game over scene
+	    SceneManager.LoadScene("TraumaAnimation");
     }
     
 }

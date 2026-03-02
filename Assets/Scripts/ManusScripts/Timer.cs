@@ -25,6 +25,5 @@ public class Timer : MonoBehaviour
     private void transitionScene()
     {
         SceneManager.LoadScene(_sceneToLoad);
-        
     }
 }

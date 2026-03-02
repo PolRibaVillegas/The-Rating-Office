@@ -40,10 +40,14 @@ public class EndDayController : MonoBehaviour
 		}
 
 		if (_gamesWellRated < _totalGames || GameManager.Instance.IsTimeFinished())
+		{
 			_dayApproved = false;
+		}
 		else
+		{
 			_dayApproved = true;
-		
+		}
+
 		_dayNumText.text = GameManager.Instance.GetCurrentDay().ToString();
 		_totalGamesText.text = _totalGames.ToString();
 		_gamesWellRatedText.text = _gamesWellRated.ToString();
@@ -69,15 +73,18 @@ public class EndDayController : MonoBehaviour
 			    case 2:
 			    case 3:
 				    SceneManager.LoadScene("AscendedAnimation");
-				    break;
+				    return;
 			    case 4:
 				    SceneManager.LoadScene("PresidentOfUSA");
-				    break;
+				    return;
 		    }
 	    }
 
 	    if (GameManager.Instance.IsTimeFinished())
+	    {
 		    SceneManager.LoadScene("FiredAnimation");
+		    return;
+	    }
 
 	    SceneManager.LoadScene("TraumaAnimation");
     }

@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
 
     private bool _timeFinished = false;
     private List<bool> _gamesWellRated;
-    private int _currentDay = 0;
+    private int _currentDay = -1;
 
     void Awake()
     {
@@ -57,12 +57,6 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
     
-    void Start()
-    {
-        //TODO this is for debug, remove it later
-        //StartNewGame();
-    }
-    
     public void StartNewGame()
     {
         // Solo cargamos la escena, NO configuramos nada aquí
@@ -73,6 +67,7 @@ public class GameManager : MonoBehaviour
     {
         if (scene.name == SceneNames.GameCore.ToString())
         {
+            _currentDay++;
             StartDay(_currentDay);
         
             // Ahora sí es seguro llamar a otros managers

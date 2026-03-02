@@ -159,7 +159,7 @@ public class FolderManager : MonoBehaviour
 
         _currentFolder.DisableInteraction();
         _foldersRatted.Add(_currentFolder);
-        _gamesWellRated.Add(_currentFolder.IsApproved().Equals(!_currentFolder.gameData.isCensored));
+        _gamesWellRated.Add(_currentFolder.IsApproved().Equals(_currentFolder.gameData.isCensored));
 
         Destroy(_currentFolder.GetComponent<Folder>());
         if (_foldersNotRatted.Count == 0)

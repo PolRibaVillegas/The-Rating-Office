@@ -63,6 +63,7 @@ public class AudioManager : MonoBehaviour
         }
         else
         {
+            enabled = false;
             Destroy(gameObject);
         }
     }

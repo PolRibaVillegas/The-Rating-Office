@@ -141,4 +141,14 @@ public class GameManager : MonoBehaviour
     {
         return _currentDay+1;
     }
+
+    public void ResetGame(){
+        _currentDay = -1;
+        _timeFinished = false;
+        _gamesWellRated = new List<bool>();
+        _todayGames = new List<GameDataSO>();
+        ClearDays();
+        
+        //TODO : May games need to be added again
+    }
 }

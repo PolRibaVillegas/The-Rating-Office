@@ -75,11 +75,14 @@ public class EndDayController : MonoBehaviour
 				    SceneManager.LoadScene("AscendedAnimation");
 				    return;
 			    case 4:
+				    GameManager.Instance.ResetGame();
 				    SceneManager.LoadScene("PresidentOfUSA");
 				    return;
 		    }
 	    }
 
+	    GameManager.Instance.ResetGame();
+	    
 	    if (GameManager.Instance.IsTimeFinished())
 	    {
 		    SceneManager.LoadScene("FiredAnimation");

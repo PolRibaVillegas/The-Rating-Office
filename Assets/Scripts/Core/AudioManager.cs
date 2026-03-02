@@ -59,11 +59,11 @@ public class AudioManager : MonoBehaviour
         {
             Instance = this;
             PlayBackgroundMusic();
-            DontDestroyOnLoad(this);
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
     }
     

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/AnimationScenes/GranateStudio.unity
+    guid: 984aac7310d59dc4bac37e2a80b56e6e
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: a482adade248e2445bf302089f1b0790
   - enabled: 1

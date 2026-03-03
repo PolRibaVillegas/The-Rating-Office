@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -27,30 +28,32 @@ public class AudioManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.SwitchLamp += (isOn) => PlaySoundEffect(switchLamp);
-        GameEvents.OnKeyboard += () => PlaySoundEffect(keyboard);
-        GameEvents.OnFolderOpened += () => PlaySoundEffect(openFolder);
-        GameEvents.OnFolderClosed += () => PlaySoundEffect(closeFolder);
-        GameEvents.OnStampPicked += () => PlaySoundEffect(pickStamp);
-        GameEvents.OnStampPlaced += () => PlaySoundEffect(placeStamp);
-        GameEvents.OnPhotoInspected += () => PlaySoundEffect(pickFiles);
-        GameEvents.OnNewspaperInspected += () => PlaySoundEffect(newspaper);
-        GameEvents.OnDocumentInspected += () => PlaySoundEffect(pickDocument);
-        GameEvents.OnDocumentTurnPage += () => PlaySoundEffect(turnPage);
+        GameEvents.OnDayStarted += OnDayStarted;
+        GameEvents.SwitchLamp += OnSwitchLamp;
+        GameEvents.OnKeyboard += OnKeyboard;
+        GameEvents.OnFolderOpened += OnFolderOpened;
+        GameEvents.OnFolderClosed += OnFolderClosed;
+        GameEvents.OnStampPicked += OnStampPicked;
+        GameEvents.OnStampPlaced += OnStampPlaced;
+        GameEvents.OnPhotoInspected += OnPhotoInspected;
+        GameEvents.OnNewspaperInspected += OnNewspaperInspected;
+        GameEvents.OnDocumentInspected += OnDocumentInspected;
+        GameEvents.OnDocumentTurnPage += OnDocumentTurnPage;
     }
 
     private void OnDisable()
     {
-        GameEvents.SwitchLamp -= (isOn) => PlaySoundEffect(switchLamp);
-        GameEvents.OnKeyboard -= () => PlaySoundEffect(keyboard);
-        GameEvents.OnFolderOpened -= () => PlaySoundEffect(openFolder);
-        GameEvents.OnFolderClosed -= () => PlaySoundEffect(closeFolder);
-        GameEvents.OnStampPicked -= () => PlaySoundEffect(pickStamp);
-        GameEvents.OnStampPlaced -= () => PlaySoundEffect(placeStamp);
-        GameEvents.OnPhotoInspected -= () => PlaySoundEffect(pickFiles);
-        GameEvents.OnNewspaperInspected -= () => PlaySoundEffect(newspaper);
-        GameEvents.OnDocumentInspected -= () => PlaySoundEffect(pickDocument);
-        GameEvents.OnDocumentTurnPage -= () => PlaySoundEffect(turnPage);
+        GameEvents.OnDayStarted -= OnDayStarted;
+        GameEvents.SwitchLamp -= OnSwitchLamp;
+        GameEvents.OnKeyboard -= OnKeyboard;
+        GameEvents.OnFolderOpened -= OnFolderOpened;
+        GameEvents.OnFolderClosed -= OnFolderClosed;
+        GameEvents.OnStampPicked -= OnStampPicked;
+        GameEvents.OnStampPlaced -= OnStampPlaced;
+        GameEvents.OnPhotoInspected -= OnPhotoInspected;
+        GameEvents.OnNewspaperInspected -= OnNewspaperInspected;
+        GameEvents.OnDocumentInspected -= OnDocumentInspected;
+        GameEvents.OnDocumentTurnPage -= OnDocumentTurnPage;
     }
 
     private void Start()
@@ -58,7 +61,6 @@ public class AudioManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            PlayBackgroundMusic();
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -75,6 +77,7 @@ public class AudioManager : MonoBehaviour
         }
         
         mainSource.clip = backgroundMusic;
+        mainSource.loop = true;
         mainSource.Play();
     }
     
@@ -98,4 +101,16 @@ public class AudioManager : MonoBehaviour
         effectSource.clip = soundEffect;
         effectSource.Play();
     }
+    
+    private void OnDayStarted(List<GameDataSO> games) => PlayBackgroundMusic();
+    private void OnSwitchLamp(bool isOn) => PlaySoundEffect(switchLamp);
+    private void OnKeyboard() => PlaySoundEffect(keyboard);
+    private void OnFolderOpened() => PlaySoundEffect(openFolder);
+    private void OnFolderClosed() => PlaySoundEffect(closeFolder);
+    private void OnStampPicked() => PlaySoundEffect(pickStamp);
+    private void OnStampPlaced() => PlaySoundEffect(placeStamp);
+    private void OnPhotoInspected() => PlaySoundEffect(pickFiles);
+    private void OnNewspaperInspected() => PlaySoundEffect(newspaper);
+    private void OnDocumentInspected() => PlaySoundEffect(pickDocument);
+    private void OnDocumentTurnPage() => PlaySoundEffect(turnPage);
 }

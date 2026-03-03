@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
         _timeFinished = timeFinished;
         
         _gamesWellRated = FolderManager.Instance.GetGamesWellRated();
-        SceneTransitionManager.Instance.LoadScene(SceneNames.EndDay.ToString());
+        SceneManager.LoadScene(SceneNames.EndDay.ToString());
     }
 
     public void ClearDays()

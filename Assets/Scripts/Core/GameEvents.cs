@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class GameEvents
@@ -26,5 +27,6 @@ public static class GameEvents
     
     public static Action<bool> OnTimeFinished;
     public static Action OnNextScene;
-    
+
+    public static Action<List<GameDataSO>> OnDayStarted;
 }

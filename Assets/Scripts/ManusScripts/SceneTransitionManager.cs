@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class SceneTransitionManager : MonoBehaviour
@@ -8,7 +7,7 @@ public class SceneTransitionManager : MonoBehaviour
     public static SceneTransitionManager Instance; 
 
     [Header("UI Elements")]
-    public Image fadeImage;
+    public SpriteRenderer fadeImage;
 
     [Header("Settings")]
     public float fadeDuration = 0.5f;

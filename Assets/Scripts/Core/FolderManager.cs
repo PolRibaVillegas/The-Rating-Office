@@ -42,13 +42,11 @@ public class FolderManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnFolderDropped += SaveFolder;
-        GameEvents.OnDayStarted += CreateFolders;
     }
 
     private void OnDisable()
     {
         GameEvents.OnFolderDropped -= SaveFolder;
-        GameEvents.OnDayStarted -= CreateFolders;
     }
 
     public void CreateFolders(List<GameDataSO> games)

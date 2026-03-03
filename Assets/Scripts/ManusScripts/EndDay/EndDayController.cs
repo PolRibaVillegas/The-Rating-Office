@@ -72,11 +72,11 @@ public class EndDayController : MonoBehaviour
 			    case 1:
 			    case 2:
 			    case 3:
-				    SceneManager.LoadScene("AscendedAnimation");
+				    SceneTransitionManager.Instance.LoadScene("AscendedAnimation");
 				    return;
 			    case 4:
 				    GameManager.Instance.ResetGame();
-				    SceneManager.LoadScene("PresidentOfUSA");
+				    SceneTransitionManager.Instance.LoadScene("PresidentOfUSA");
 				    return;
 		    }
 	    }
@@ -85,11 +85,11 @@ public class EndDayController : MonoBehaviour
 	    
 	    if (GameManager.Instance.IsTimeFinished())
 	    {
-		    SceneManager.LoadScene("FiredAnimation");
+		    SceneTransitionManager.Instance.LoadScene("FiredAnimation");
 		    return;
 	    }
 
-	    SceneManager.LoadScene("TraumaAnimation");
+	    SceneTransitionManager.Instance.LoadScene("TraumaAnimation");
     }
     
 }

@@ -58,8 +58,7 @@ public class GameManager : MonoBehaviour
     
     public void StartNewGame()
     {
-        // Solo cargamos la escena, NO configuramos nada aquí
-        SceneManager.LoadScene(SceneNames.IntroductionAnimation.ToString());
+        SceneTransitionManager.Instance.LoadScene(SceneNames.IntroductionAnimation.ToString());
     }
     
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -88,7 +87,7 @@ public class GameManager : MonoBehaviour
         _timeFinished = timeFinished;
         
         _gamesWellRated = FolderManager.Instance.GetGamesWellRated();
-        SceneManager.LoadScene(SceneNames.EndDay.ToString());
+        SceneTransitionManager.Instance.LoadScene(SceneNames.EndDay.ToString());
     }
 
     public void ClearDays()

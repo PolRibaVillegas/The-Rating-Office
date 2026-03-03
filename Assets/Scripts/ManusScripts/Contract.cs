@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class Contract : MonoBehaviour, IPointerClickHandler
 {
     private bool start = false;
+    private bool hasTriggeredLoad = false; // <-- Nuestro seguro para evitar múltiples cargas
 
     [SerializeField] private float _maxTime = 0f;
     private float _currenTime;
@@ -15,31 +16,33 @@ public class Contract : MonoBehaviour, IPointerClickHandler
     public void Start()
     {
         start = false;
+        hasTriggeredLoad = false;
         signature.SetActive(false);
         _currenTime = 0f;
     }
 
     public void Update()
     {
-        if (!start)
+        // Si no ha empezado, o SI YA HEMOS CARGADO, no hacemos nada
+        if (!start || hasTriggeredLoad)
             return;
 
-        _currenTime = Time.time;
+        // Sumamos el tiempo que pasa en cada frame
+        _currenTime += Time.deltaTime;
 
-        if (_currenTime > _maxTime)
+        if (_currenTime >= _maxTime)
         {
-            start = true;
-            SceneManager.LoadScene(nextScenenManager);
+            hasTriggeredLoad = true; // <-- Cerramos el candado para que no vuelva a entrar
+            SceneTransitionManager.Instance.LoadScene(nextScenenManager);
         }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Left)
+        if (eventData.button == PointerEventData.InputButton.Left && !start)
         {
             start = true;
             signature.SetActive(true);
         }
     }
-
 }

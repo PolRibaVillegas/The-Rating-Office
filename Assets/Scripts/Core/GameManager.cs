@@ -80,6 +80,7 @@ public class GameManager : MonoBehaviour
         _todayGames = new List<GameDataSO>(_days[day].games);
         ShuffleGames(_todayGames);
         FolderManager.Instance.CreateFolders(_todayGames);
+        GameEvents.OnDayStarted?.Invoke(_todayGames);
     }
 
     private void EndDay(bool timeFinished)

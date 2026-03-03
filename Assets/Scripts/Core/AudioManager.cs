@@ -71,7 +71,6 @@ public class AudioManager : MonoBehaviour
     
     public void PlayBackgroundMusic()
     {
-        Debug.Log("Playing background music");
         if (mainSource == null || backgroundMusic == null)
         {
             return;
@@ -80,7 +79,6 @@ public class AudioManager : MonoBehaviour
         mainSource.clip = backgroundMusic;
         mainSource.loop = true;
         mainSource.Play();
-        Debug.Log("Background music started");
     }
     
     public void StopBackgroundMusic()

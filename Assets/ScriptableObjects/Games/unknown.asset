@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: unknown
   m_EditorClassIdentifier: Assembly-CSharp::GameDataSO
   isCensored: 0
-  gameTitle: -- ..- . .-. - . / .- .-.. / --. --- -... .. . .-. -. ---
+  gameTitle: -.. .. . / ... - .- - .
   companyName: Anon
   documents:
   - {fileID: 11400000, guid: 4abcec36fa5f6e242afc03ef6dc9a6c2, type: 2}

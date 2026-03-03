@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DocumentDataSO
   title: Wonder Woods Description
   pages:
-  - '"The player arrives at a village located next to the Whispering Woods. The player''s
+  - The player arrives at a village located next to the Whispering Woods. The player's
     main objective is to be able to customize and decorate their home. However, to
     do so, they must venture into the forest to uncover its secrets and complete
     quests in order to obtain all the resources needed for home decoration. Throughout
     their exploration, they will encounter various characters from the village (the
     Merchant, the Mayor, the Herbalist...), with whom they can solve puzzles and
-    interact within the world of Wonder Woods."'
+    interact within the world of Wonder Woods.
